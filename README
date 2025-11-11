@@ -1,0 +1,53 @@
+This is a README file for the Advanced Synthesis With Genus Stylus Common UI Class to verify the proper install of your database, licenses, libraries and software.
+
+I.      Course Title:
+
+        Advanced Synthesis With Genus Stylus Common UI 
+	Version 22.1
+
+II.     Course Developer:
+
+        Neha Joshi
+	nehaj@cadence.com
+
+III.    Minimum Hardware Requirements:
+
+	Installation requirement - 200Mbytes. 
+	
+	Lab requirement - retain at least 50Mbytes for the course duration for saving of intermediate files and designs.
+
+IV.     Software Products Required:
+        Genus Synthesis Solution: Version: GENUS22.10: 22.10-p001
+	Innovus Implementaion System: Version 22.10: v22.10-p001_1 
+	Conformal: Version 22.1: lec 22.10-p100 
+   
+	This course uses the following licenses :
+	Genus_Physical_Opt
+	Innovus_Impl_System
+	Conformal XL
+     
+V.      Loading and Set Up of Database
+
+        gunzip ASGenusCUI_22_1.tar.gz 
+	tar -xzvf ASGenusCUI_22_1.tar (It forms a directory called AdvGenusCUI_labs)
+	 
+        Follow the further instructions in the labs.
+
+
+VI.     Testing the course installation:
+
+        cd <top-level of the database directory>
+
+If you are not in a Cadence classroom, make sure you installed the software,  set all the paths within .class_setup file correctly, and have already installed the proper licenses.
+
+Then, test the database installation, by entering:
+ln -s .test/testscript.cmd .testscript # Optional step
+source .testscript
+If the script passes through without any error then you can be confident that there are no errors with the tool and you have setup the database correctly.
+
+If not:
+You may not have installed Genus Synthesis Solution in your path.
+You may not have a proper license.
+Check and fix these issues.
+If you still have a problem running the lab, please look into what the error 
+Is in the .test/testReport file and try to fix it. Otherwise please contact Cadence Design Systems Inc.

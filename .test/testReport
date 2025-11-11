@@ -1,0 +1,100 @@
+ **********************************************************
+
+ Running the Installation Test Script
+
+ **********************************************************
+
+
+Test Started Fri Oct 14 15:31:33 2022
+
+
+
+Comparing the directory map listing.
+Done comparing the directory map listing.
+
+Required Tool Executable: lec
+Required Tool Version: 22.10-p100
+Finding the first occurence of the 'lec' in your PATH.
+The tool 'lec' is installed in '/ccstools/cdsind2/Software/LEC221BASE_lnx86/bin'.
+
+Running the command: 'lec -nogui -version '
+
+Tool:	lec	22.10-p100
+
+
+INFO: I found the version 22.10-p100.
+
+Required Tool Executable: innovus
+Required Tool Version: v22.10-p001_1
+Finding the first occurence of the 'innovus' in your PATH.
+The tool 'innovus' is installed in '/icd/flow/INNOVUS/INNOVUS221/22.10-p001_1/lnx86/tools.lnx86/bin'.
+
+Running the command: 'innovus -version'
+
+Detected cadence.com domain. This build is not fully tested or qualified. Use it at your own risk.
+
+
+@(#)CDS: Innovus v22.10-p001_1 (64bit) 09/29/2022 11:03 (Linux 3.10.0-693.el7.x86_64)
+
+
+INFO: I found the version v22.10-p001_1.
+
+Required Tool Executable: genus
+Required Tool Version: 22.10-p001_1
+Finding the first occurence of the 'genus' in your PATH.
+The tool 'genus' is installed in '/lan/fed/rcpv/GENUS221/install/22.10-p001_1/tools.lnx86/bin'.
+
+Running the command: 'genus -no_gui -f ./.test/script1.cmd '
+
+TMPDIR is being set to /tmp/genus_temp_93807_noivl-nehaj_nehaj_oBFn5F
+
+
+Cadence Genus(TM) Synthesis Solution.
+
+
+Copyright 2022 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+
+
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+
+
+
+
+[15:32:36.163234] Configured Lic search path (21.01-s002): 5281@noiflex:5280@noiflex
+
+
+
+
+
+Version: 22.10-p001_1, built Thu Sep 29 04:41:24 PDT 2022
+
+
+INFO: I found the version 22.10-p001_1.
+
+Comparing the current system profile against the required system profile.
+
+
+	totalSwap, Need: ANY MB, Found: 8191 MB: OK.
+	physMem, Need: ANY MB, Found: 1625 MB: OK.
+	freeDisk, Need: ANY MB, Found: 200701 MB: OK.
+	osName, Need: Linux, Found: Linux: OK.
+Done comparing the system profiles.
+
+
+
+End testing Fri Oct 14 15:33:00 2022
+
+
+Testing of 'Advanced Synthesis With Genus Stylus Common UI' PASSED.
+
+ with 0 WARNINGS and 0 ERRORS. 
+Check .test/testReport for problems.
+
+
+
+.
+

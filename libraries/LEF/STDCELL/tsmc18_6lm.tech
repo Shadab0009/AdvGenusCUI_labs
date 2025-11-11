@@ -1,0 +1,208 @@
+Version 3
+########################################################################
+#  FirstEncounter Tech file                                            #
+#  created on Tue Oct  1 17:31:20                                      #
+#                                                                      #
+#  Format:                                                             #
+#                                                                      #
+##  "*" - Dielectric and Capacitance have to be specified by user      #
+#                                                                      #
+#  MicronsPerDBUnit       (in microns)                                 #
+#  ManufactureGrid        (in microns)                                 #
+#  CapacitanceScaleFactor <Value>                                      #
+#  ResistanceScaleFactor  <Value>                                      #
+#  FlipRoutingDirectionPreference                                      #
+#  CellRailWidth          (in microns)                                 #
+#  GdsBoundaryLayer       <Number>                                     #
+#                                                                      #
+#  Layer layerName                                                     #
+#  LayerExtId             <Number>                                     #
+#  LayerName              <String>                                     #
+#  GdsTextLayerId         <Number>                                     #
+#  WireWidth              (in microns)                                 #
+#  MaxWidth               (in microns)                                 #
+#  LefOffset              (in microns)                                 #
+#  WirePitch              (in microns)                                 #
+#  WireSpace              (in microns)                                 #
+#  CutSpace               (in microns)                                 #
+#  FatWidthThreshold      (in microns)                                 #
+#  FatToFatMinSpace       (in microns)                                 #
+#  FatToNonFatMinSpace    (in microns)                                 #
+#  Thickness              (in microns)                                 #
+#  Dielectric             <Value>*                                     #
+#  Resistance             (ohm per SQ)                                 #
+#  Capacitance <wSpace in microns> <cap in pF>*                        #
+#                                                                      #
+#  Layer MxCont                                                        #
+#  LayerExtId             <Number>                                     #
+#  LayerName              <String>                                     #
+#  ViaName                <String>                                     #
+#  ContactExtId           <Number>                                     #
+#  IsDefaultLayer         0 | 1                                        #
+#  ViaWidth               (in microns)                                 #
+#  ViaSpace               (in microns)                                 #
+#  ViaUpEnclosureWidth    (in microns)                                 #
+#  ViaUpEnclosureHeight   (in microns)                                 #
+#  ViaUpEnclosureFat      <threshold> <enclosure>                      #
+#  ViaDownEnclosureWidth  (in microns)                                 #
+#  ViaDownEnclosureHeight (in microns)                                 #
+#  ViaDownEnclosureFat    <threshold> <enclosure>                      #
+#  Thickness              (in microns)                                 #
+#  Dielectric             <Value>*                                     #
+#  Resistance             (ohm per SQ)                                 #
+#                                                                      #
+#  Layer Passivation                                                   #
+#  Dielectric             <Value>*                                     #
+#                                                                      #
+## for LEF/DEF users -                                                 #
+## SiteCore name dimX dimY symX symY symR90 minSpac abutSpace abutFlip #
+## SitePad  name dimX dimY symX symY symR90 minSpac abutSpace abutFlip #
+#                                                                      #
+########################################################################
+
+MicronsPerDBUnit 0.000500
+CapacitanceScaleFactor 1.0
+ResistanceScaleFactor 1.0
+
+Layer M1
+LayerName Metal1
+WireWidth 0.2300
+LefOffset 0.2800
+WirePitch 0.5600
+WireSpace 0.2300
+FatWidthThreshold 10.0000
+FatToFatMinSpace 0.6000
+FatToNonFatMinSpace 0.6000
+Resistance 0.101000000
+
+Layer M2
+LayerName Metal2
+WireWidth 0.2800
+LefOffset 0.3300
+WirePitch 0.6600
+WireSpace 0.2800
+FatWidthThreshold 10.0000
+FatToFatMinSpace 0.6000
+FatToNonFatMinSpace 0.6000
+Thickness 0.5300
+Resistance 0.101000000
+
+Layer M3
+LayerName Metal3
+WireWidth 0.2800
+LefOffset 0.2800
+WirePitch 0.5600
+WireSpace 0.2800
+FatWidthThreshold 10.0000
+FatToFatMinSpace 0.6000
+FatToNonFatMinSpace 0.6000
+Thickness 0.5300
+Resistance 0.101000000
+
+Layer M4
+LayerName Metal4
+WireWidth 0.2800
+LefOffset 0.3300
+WirePitch 0.6600
+WireSpace 0.2800
+FatWidthThreshold 10.0000
+FatToFatMinSpace 0.6000
+FatToNonFatMinSpace 0.6000
+Thickness 0.5300
+Resistance 0.101000000
+
+Layer M5
+LayerName Metal5
+WireWidth 0.2800
+LefOffset 0.2800
+WirePitch 1.1200
+WireSpace 0.2800
+FatWidthThreshold 10.0000
+FatToFatMinSpace 0.6000
+FatToNonFatMinSpace 0.6000
+Thickness 0.5300
+Resistance 0.101000000
+
+Layer M6
+LayerName Metal6
+WireWidth 0.4400
+LefOffset 0.3300
+WirePitch 1.3200
+WireSpace 0.4600
+FatWidthThreshold 10.0000
+FatToFatMinSpace 0.6000
+FatToNonFatMinSpace 0.6000
+Thickness 0.9900
+Resistance 0.045000000
+
+Layer M2Cont
+LayerName Via12
+ViaName via1
+ContactExtId 1
+IsDefaultLayer 1
+ViaWidth 0.260000
+ViaSpace 0.260000
+ViaUpEnclosureWidth 0.060000
+ViaUpEnclosureHeight 0.010000
+ViaDownEnclosureWidth 0.060000
+ViaDownEnclosureHeight 0.010000
+Resistance 6.400000000
+
+Layer M3Cont
+LayerName Via23
+ViaName via2
+ContactExtId 2
+IsDefaultLayer 1
+ViaWidth 0.260000
+ViaSpace 0.260000
+ViaUpEnclosureWidth 0.060000
+ViaUpEnclosureHeight 0.010000
+ViaDownEnclosureWidth 0.060000
+ViaDownEnclosureHeight 0.010000
+Resistance 6.400000000
+
+Layer M4Cont
+LayerName Via34
+ViaName via3
+ContactExtId 3
+IsDefaultLayer 1
+ViaWidth 0.260000
+ViaSpace 0.260000
+ViaUpEnclosureWidth 0.060000
+ViaUpEnclosureHeight 0.010000
+ViaDownEnclosureWidth 0.060000
+ViaDownEnclosureHeight 0.010000
+Resistance 6.400000000
+
+Layer M5Cont
+LayerName Via45
+ViaName via4
+ContactExtId 4
+IsDefaultLayer 1
+ViaWidth 0.260000
+ViaSpace 0.260000
+ViaUpEnclosureWidth 0.060000
+ViaUpEnclosureHeight 0.010000
+ViaDownEnclosureWidth 0.060000
+ViaDownEnclosureHeight 0.010000
+Resistance 6.400000000
+
+Layer M6Cont
+LayerName Via56
+ViaName via5
+ContactExtId 5
+IsDefaultLayer 1
+ViaWidth 0.360000
+ViaSpace 0.350000
+ViaUpEnclosureWidth 0.090000
+ViaUpEnclosureHeight 0.090000
+ViaDownEnclosureWidth 0.060000
+ViaDownEnclosureHeight 0.010000
+Resistance 2.540000000
+
+## For lef/def support only
+## SiteCore name dimX dimY symX symY symR90 minSpac abutSpace abutFlip
+## SitePad  name dimX dimY symX symY symR90 minSpac abutSpace abutFlip
+SiteCore tsm3site 0.6600 5.0400 0 1 0 0.0000 0.0000 0
+SitePad pad 0.1000 235.0000 1 1 1 0.0000 0.0000 0
+SitePad corner 235.0000 235.0000 1 1 1 0.0000 0.0000 0

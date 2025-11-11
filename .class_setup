@@ -1,0 +1,31 @@
+# setenv IND_CDN_SYNTH_ROOT  /DDI221/GENUS221/install/22.10-p001_1
+setenv CDN_SYNTH_ROOT /cds/DDI221/GENUS221
+# setenv IND_MANPATH $IND_CDN_SYNTH_ROOT/share/synth/man
+setenv MANPATH $CDN_SYNTH_ROOT/share/synth/man
+
+# setenv IND_IMP /DDI221/INNOVUS221/22.10-p001_1/lnx86
+setenv IMP /cds/DDI221/INNOVUS221 
+
+# setenv IND_CONFORMAL_HOME /ccstools/cdsind2/Software/LEC221BASE_lnx86
+setenv CONFORMAL_HOME /cds/CONFRML221
+
+# set path = ($IND_IMP/tools.lnx86/bin $IND_IMP/bin $IND_CDN_SYNTH_ROOT/tools.lnx86/bin $IND_CDN_SYNTH_ROOT/tools/bin $IND_CDN_SYNTH_ROOT/bin $IND_CDN_SYNTH_ROOT/tools.lnx86/innovus/bin $IND_MANPATH $IND_IMP/tools.lnx86/bin $IND_IMP/bin $IND_CONFORMAL_HOME/bin $IND_CONFORMAL_HOME/tools.lnx86/bin $path )
+
+set path = ($IMP/tools.lnx86/bin $CDN_SYNTH_ROOT/tools.lnx86/bin $CDN_SYNTH_ROOT/tools/bin $CDN_SYNTH_ROOT/bin $MANPATH $IMP/tools.lnx86/bin $IMP/bin $CONFORMAL_HOME/bin $CONFORMAL_HOME/tools.lnx86/bin $path)
+
+
+
+ alias l "ls -Flrt"
+ alias ls "ls -F"
+ alias ll "ls -lF"
+ alias mailf "mail -f"
+ alias pd pushd
+ alias po popd
+ alias bye exit
+ alias quit exit
+ alias h 'history \!*'
+ alias his 'history'
+ alias la 'ls -a'
+ alias ll 'ls -la'
+
+
