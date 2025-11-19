@@ -1,0 +1,59 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+lp_clock_gating_min_flops(2)                      System Calls Manual                      lp_clock_gating_min_flops(2)
+
+
+
+Name
+       lp_clock_gating_min_flops
+
+
+Object Name
+       design attributes
+
+
+Syntax
+       lp_clock_gating_min_flops <integer>
+
+
+Description
+       Default: 3
+
+       Read-write  design  attribute. Enables clock-gating insertion for any register bank with a bit width larger than
+       or equal to the specified size. You can specify a value from 1 to 1000.
+
+       Note: This attribute applies to any clock-gating logic type: user-defined clock-gating module,  selected  clock-
+       gating integrated cell, or discrete clock-gating logic created by the tool.
+
+Related Information
+       Affects this command:
+              syn_generic
+
+
+Object Name
+       module attributes
+
+
+Syntax
+       lp_clock_gating_min_flops <integer>
+
+
+Description
+       Default:3
+
+       Read-write  module  attribute. Enables clock-gating insertion for any register bank with a bit width larger than
+       or equal to the specified size. You can specify a value from 1 to 1000.
+
+       Note: This attribute applies to any clock-gating logic type: user-defined clock-gating module,  selected  clock-
+       gating integrated cell, or discrete clock-gating logic created by the tool.
+
+Related Information
+       Affects this command:
+              syn_generic
+
+       Related attribute:
+              (design) lp_clock_gating_min_flops
+
+
+
+
+                                                Thu Jun 23 14:03:57 2022                   lp_clock_gating_min_flops(2)

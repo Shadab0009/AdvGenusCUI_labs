@@ -1,0 +1,498 @@
+[11/14 13:40:07      0s] 
+[11/14 13:40:07      0s] Cadence Innovus(TM) Implementation System.
+[11/14 13:40:07      0s] Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+[11/14 13:40:07      0s] 
+[11/14 13:40:07      0s] Version:	v21.15-s110_1, built Fri Sep 23 13:08:12 PDT 2022
+[11/14 13:40:07      0s] Options:	-init /home/shadab/shadab/AdvGenusCUI_labs/MMMC/work/iSpatial_outputs/invs_tmp_dir/genus2invs.top.tcl -nowin -log ./iSpatial_outputs/invs_tmp_dir/innovus.log -cmd ./iSpatial_outputs/invs_tmp_dir/innovus.cmd -overwrite -execute set_db source_verbose false -stylus -x 0001A72991... 
+[11/14 13:40:07      0s] Date:		Fri Nov 14 13:40:06 2025
+[11/14 13:40:07      0s] Host:		ra01 (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (6cores*12cpus*Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz 12288KB)
+[11/14 13:40:07      0s] OS:		CentOS Linux release 7.9.2009 (Core)
+[11/14 13:40:07      0s] 
+[11/14 13:40:07      0s] License:
+[11/14 13:40:07      0s] 		[13:40:06.438641] Configured Lic search path (21.01-s002): 5280@192.100.9.133
+[11/14 13:40:07      0s] 
+[11/14 13:40:07      0s] 		Running innovus (-x) with FE_GPS capability.
+[11/14 13:40:07      0s] 		Extra license Encounter_NG100
+[11/14 13:40:07      0s] 		Extra license Genus_Synthesis
+[11/14 13:40:07      0s] 		Extra license Genus_Physical_Opt
+[11/14 13:40:07      0s] 		Extra license Innovus_3nm_Opt
+[11/14 13:40:07      0s] 		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+[11/14 13:40:18      7s] 
+[11/14 13:40:18      7s] 
+[11/14 13:40:25     11s] Reset Parastics called with the command setExtractRCMode -reset@(#)CDS: Innovus v21.15-s110_1 (64bit) 09/23/2022 13:08 (Linux 3.10.0-693.el7.x86_64)
+[11/14 13:40:30     13s] @(#)CDS: NanoRoute 21.15-s110_1 NR220912-2004/21_15-UB (database version 18.20.592) {superthreading v2.17}
+[11/14 13:40:30     13s] @(#)CDS: AAE 21.15-s039 (64bit) 09/23/2022 (Linux 3.10.0-693.el7.x86_64)
+[11/14 13:40:30     13s] @(#)CDS: CTE 21.15-s038_1 () Sep 20 2022 11:42:13 ( )
+[11/14 13:40:30     13s] @(#)CDS: SYNTECH 21.15-s012_1 () Sep  5 2022 10:25:51 ( )
+[11/14 13:40:30     13s] @(#)CDS: CPE v21.15-s076
+[11/14 13:40:30     13s] @(#)CDS: IQuantus/TQuantus 21.1.1-s867 (64bit) Sun Jun 26 22:12:54 PDT 2022 (Linux 3.10.0-693.el7.x86_64)
+[11/14 13:40:30     13s] @(#)CDS: OA 22.60-p076 Wed May 18 13:45:29 2022
+[11/14 13:40:30     13s] @(#)CDS: SGN 20.10-d001 (01-Jun-2020) (64 bit executable, Qt5.9.0)
+[11/14 13:40:30     13s] @(#)CDS: RCDB 11.15.0
+[11/14 13:40:30     13s] @(#)CDS: STYLUS 21.12-s013_1 (08/15/2022 08:25 PDT)
+[11/14 13:40:30     13s] @(#)CDS: SystemPlanner-21.15Rel-8720 (21.15) (2022-08-22 18:31:54+0800)
+[11/14 13:40:30     13s] Create and set the environment variable TMPDIR to /tmp/genus_temp_17706_ra01_shadab_JQX61C/innovus_temp_24684_ra01_shadab_GHCeIz.
+
+[11/14 13:40:30     13s] Create and set the environment variable TMPDIR to /tmp/genus_temp_17706_ra01_shadab_JQX61C/innovus_temp_24684_ra01_shadab_GHCeIz.
+[11/14 13:40:30     13s] 
+[11/14 13:40:30     13s] The soft stacksize limit is either up to the hard limit or larger than 0.2% of RAM. No change is needed.
+[11/14 13:40:32     14s] 
+[11/14 13:40:32     14s] **INFO:  MMMC transition support version v31-84 
+[11/14 13:40:32     14s] 
+[11/14 13:40:34     14s] [INFO] Loading PVS 22.20 fill procedures
+[11/14 13:40:34     14s] **WARN: Tk package not loaded. The PVS fill DRC monitor is disabled.
+[11/14 13:40:34     14s] #@ Processing -execute option
+[11/14 13:40:34     14s] @innovus 1> set_db source_verbose false
+[11/14 13:40:34     14s] #@ Processing -files option
+[11/14 13:40:34     14s] @innovus 2> source /home/shadab/shadab/AdvGenusCUI_labs/MMMC/work/iSpatial_outputs/invs_tmp_dir/genus2invs.top.tcl
+[11/14 13:40:34     14s] Checking Innovus major version against Genus expectations ...
+[11/14 13:40:34     14s] %# Design Import Start (11/14 13:40:34, mem=892.78M)
+[11/14 13:40:34     14s] (stylus_db): ::init_mmmc_version set to version 2 from SQL db.
+[11/14 13:40:34     14s] #% Begin Load Common DB (date=11/14 13:40:34, mem=679.3M)
+[11/14 13:40:34     14s] (stylus_db): Begin loading Common DB 'genus2invs_db' (Created by Genus(TM) Synthesis Solution 21.14-s082_1) ...
+[11/14 13:40:34     14s] (stylus_db): Initialized SQLite db version 0.2 ..
+[11/14 13:40:34     14s] (stylus_db): Load Flow-Kit settings ...
+[11/14 13:40:34     14s] % Begin Load Flow-Kit settings (date=11/14 13:40:34, mem=679.4M)
+[11/14 13:40:35     14s] % End Load Flow-Kit settings (date=11/14 13:40:35, total cpu=0:00:00.0, real=0:00:01.0, peak res=679.5M, current mem=679.5M)
+[11/14 13:40:35     14s] % Begin Load MMMC data (date=11/14 13:40:35, mem=679.5M)
+[11/14 13:40:35     14s] (stylus_db): Reading MMMC file ...
+[11/14 13:40:35     14s] Starting library reading in 'Multi-threaded flow' (with '8' threads)
+[11/14 13:40:35     14s] 
+[11/14 13:40:35     14s] Threads Configured:8
+[11/14 13:40:36     15s] Reading PVT_1P08V_125C timing library /home/shadab/shadab/AdvGenusCUI_labs/MMMC/LIB/gsclib045_v3.5/timing/slow.lib.
+[11/14 13:40:36     15s] Read 477 cells in library slow.
+[11/14 13:40:36     15s] Reading PVT_1P08V_125C timing library /home/shadab/shadab/AdvGenusCUI_labs/MMMC/LIB/macro_libs/pllclk_slow.lib.
+[11/14 13:40:36     15s] Read 1 cells in library PLL_worst.
+[11/14 13:40:36     15s] Reading PVT_1P08V_125C timing library /home/shadab/shadab/AdvGenusCUI_labs/MMMC/LIB/macro_libs/CDK_S128x16.lib.
+[11/14 13:40:36     15s] Read 1 cells in library CDK_S128x16.
+[11/14 13:40:36     15s] Reading PVT_1P08V_125C timing library /home/shadab/shadab/AdvGenusCUI_labs/MMMC/LIB/macro_libs/CDK_S256x16.lib.
+[11/14 13:40:36     15s] Read 1 cells in library CDK_S256x16.
+[11/14 13:40:36     15s] Reading PVT_1P08V_125C timing library /home/shadab/shadab/AdvGenusCUI_labs/MMMC/LIB/macro_libs/CDK_R512x16.lib.
+[11/14 13:40:36     15s] Read 1 cells in library CDK_R512x16.
+[11/14 13:40:36     15s] Library reading multithread flow ended.
+[11/14 13:40:37     15s] Ending "PreSetAnalysisView" (total cpu=0:00:01.1, real=0:00:02.0, peak res=819.3M, current mem=675.8M)
+[11/14 13:40:37     15s] % End Load MMMC data (date=11/14 13:40:37, total cpu=0:00:01.1, real=0:00:02.0, peak res=819.3M, current mem=675.8M)
+[11/14 13:40:37     15s] % Begin Load LEF files (date=11/14 13:40:37, mem=675.8M)
+[11/14 13:40:37     15s] (stylus_db): Load LEF files ...
+[11/14 13:40:37     15s] 
+[11/14 13:40:37     15s] Loading LEF file /home/shadab/shadab/AdvGenusCUI_labs/MMMC/LEF/gsclib045_v3.5/lef/gsclib045_tech.lef ...
+[11/14 13:40:37     15s] 
+[11/14 13:40:37     15s] Loading LEF file /home/shadab/shadab/AdvGenusCUI_labs/MMMC/LEF/gsclib045_v3.5/lef/gsclib045_macro.lef ...
+[11/14 13:40:37     15s] Set DBUPerIGU to M2 pitch 400.
+[11/14 13:40:38     16s] 
+[11/14 13:40:38     16s] Loading LEF file /home/shadab/shadab/AdvGenusCUI_labs/MMMC/LIB/macro_libs/pllclk.lef ...
+[11/14 13:40:38     16s] WARNING (LEFPARS-2001): No VERSION statement found, using the default value 5.8. See file /home/shadab/shadab/AdvGenusCUI_labs/MMMC/LIB/macro_libs/pllclk.lef at line 130.
+[11/14 13:40:38     16s] 
+[11/14 13:40:38     16s] Loading LEF file /home/shadab/shadab/AdvGenusCUI_labs/MMMC/LIB/macro_libs/CDK_S128x16.lef ...
+[11/14 13:40:38     16s] 
+[11/14 13:40:38     16s] Loading LEF file /home/shadab/shadab/AdvGenusCUI_labs/MMMC/LIB/macro_libs/CDK_S256x16.lef ...
+[11/14 13:40:38     16s] 
+[11/14 13:40:38     16s] Loading LEF file /home/shadab/shadab/AdvGenusCUI_labs/MMMC/LIB/macro_libs/CDK_R512x16.lef ...
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[8]' in macro 'CDK_R512x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[7]' in macro 'CDK_R512x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[6]' in macro 'CDK_R512x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[5]' in macro 'CDK_R512x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[4]' in macro 'CDK_R512x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[3]' in macro 'CDK_R512x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[2]' in macro 'CDK_R512x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[1]' in macro 'CDK_R512x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[0]' in macro 'CDK_R512x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[15]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[14]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[13]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[12]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[11]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[10]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[9]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[8]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[7]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[6]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[5]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[4]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[3]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[2]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[1]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'ROM_OUT[0]' in macro 'CDK_R512x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'CLOCK' in macro 'CDK_R512x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ENABLE' in macro 'CDK_R512x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[7]' in macro 'CDK_S256x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[6]' in macro 'CDK_S256x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[5]' in macro 'CDK_S256x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[4]' in macro 'CDK_S256x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[3]' in macro 'CDK_S256x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[2]' in macro 'CDK_S256x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[1]' in macro 'CDK_S256x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'ADDRESS[0]' in macro 'CDK_S256x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-200):	Pin 'DATA_IN[15]' in macro 'CDK_S256x16' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-200' for more detail.
+[11/14 13:40:38     16s] **WARN: (EMS-27):	Message (IMPLF-200) has exceeded the current message display limit of 20.
+[11/14 13:40:38     16s] To increase the message display limit, refer to the product command reference manual.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'DATA_OUT[15]' in macro 'CDK_S256x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'DATA_OUT[14]' in macro 'CDK_S256x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'DATA_OUT[13]' in macro 'CDK_S256x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPLF-201):	Pin 'DATA_OUT[12]' in macro 'CDK_S256x16' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[11/14 13:40:38     16s] Type 'man IMPLF-201' for more detail.
+[11/14 13:40:38     16s] **WARN: (EMS-27):	Message (IMPLF-201) has exceeded the current message display limit of 20.
+[11/14 13:40:38     16s] To increase the message display limit, refer to the product command reference manual.
+[11/14 13:40:38     16s] 
+[11/14 13:40:38     16s] ##  Check design process and node:  
+[11/14 13:40:38     16s] ##  Both design process and tech node are not set.
+[11/14 13:40:38     16s] 
+[11/14 13:40:38     16s] % End Load LEF files (date=11/14 13:40:38, total cpu=0:00:00.3, real=0:00:01.0, peak res=682.9M, current mem=682.9M)
+[11/14 13:40:38     16s] (stylus_db): Load Verilog Netlist ...
+[11/14 13:40:38     16s] % Begin Load netlist data ... (date=11/14 13:40:38, mem=683.0M)
+[11/14 13:40:38     16s] *** Begin netlist parsing (mem=946.4M) ***
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'OAI211XL' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'OAI211XL' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'CLKAND2X4' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'CLKAND2X4' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'SEDFFHQX1' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'SEDFFHQX1' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'EDFFTRX2' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'EDFFTRX2' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'NOR3X4' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'NOR3X4' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'DFFHQX4' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'DFFHQX4' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'CLKMX2X8' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'CLKMX2X8' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'XOR3X1' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'XOR3X1' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'OAI222XL' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'OAI222XL' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'OA22XL' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'OA22XL' is defined in LEF but not in the timing library.
+[11/14 13:40:38     16s] Type 'man IMPVL-159' for more detail.
+[11/14 13:40:38     16s] **WARN: (EMS-27):	Message (IMPVL-159) has exceeded the current message display limit of 20.
+[11/14 13:40:38     16s] To increase the message display limit, refer to the product command reference manual.
+[11/14 13:40:38     16s] Created 481 new cells from 5 timing libraries.
+[11/14 13:40:38     16s] Reading netlist ...
+[11/14 13:40:38     16s] Backslashed names will retain backslash and a trailing blank character.
+[11/14 13:40:39     16s] Reading verilog netlist './iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.v.gz'
+[11/14 13:40:40     16s] 
+[11/14 13:40:40     16s] *** Memory Usage v#1 (Current mem = 946.438M, initial mem = 461.031M) ***
+[11/14 13:40:40     16s] *** End netlist parsing (cpu=0:00:00.0, real=0:00:02.0, mem=946.4M) ***
+[11/14 13:40:40     16s] % End Load netlist data ... (date=11/14 13:40:40, total cpu=0:00:00.1, real=0:00:02.0, peak res=690.6M, current mem=690.6M)
+[11/14 13:40:40     16s] Top level cell is dtmf_recvr_core.
+[11/14 13:40:40     16s] Hooked 481 DB cells to tlib cells.
+[11/14 13:40:40     16s] Ending "BindLib:" (total cpu=0:00:00.0, real=0:00:00.0, peak res=695.8M, current mem=695.8M)
+[11/14 13:40:40     16s] Starting recursive module instantiation check.
+[11/14 13:40:40     16s] No recursion found.
+[11/14 13:40:40     16s] Building hierarchical netlist for Cell dtmf_recvr_core ...
+[11/14 13:40:41     16s] *** Netlist is unique.
+[11/14 13:40:41     16s] Setting Std. cell height to 3420 DBU (smallest netlist inst).
+[11/14 13:40:41     16s] ** info: there are 494 modules.
+[11/14 13:40:41     16s] ** info: there are 4800 stdCell insts.
+[11/14 13:40:41     16s] ** info: there are 4 macros.
+[11/14 13:40:41     16s] 
+[11/14 13:40:41     16s] *** Memory Usage v#1 (Current mem = 967.852M, initial mem = 461.031M) ***
+[11/14 13:40:41     16s] (stylus_db): Init Design
+[11/14 13:40:41     16s] Adjusting core size togrid(PlacementGrid): width :800 height : 500.08
+[11/14 13:40:41     16s] Horizontal Layer M1 offset = 190 (guessed)
+[11/14 13:40:41     16s] Vertical Layer M2 offset = 200 (derived)
+[11/14 13:40:41     16s] Suggestion: specify LAYER OFFSET in LEF file
+[11/14 13:40:41     16s] Reason: hard to extract LAYER OFFSET from standard cells
+[11/14 13:40:41     16s] Start create_tracks
+[11/14 13:40:41     16s] Generated pitch 0.5 in M11 is different from 0.48 defined in technology file in unpreferred direction.
+[11/14 13:40:41     16s] Generated pitch 0.5 in M11 is different from 0.48 defined in technology file in preferred direction.
+[11/14 13:40:41     16s] Generated pitch 0.4 in M10 is different from 0.48 defined in technology file in unpreferred direction.
+[11/14 13:40:41     16s] Generated pitch 0.5 in M10 is different from 0.48 defined in technology file in preferred direction.
+[11/14 13:40:41     16s] Generated pitch 0.2 in M9 is different from 0.33 defined in technology file in unpreferred direction.
+[11/14 13:40:41     16s] Generated pitch 0.4 in M9 is different from 0.33 defined in technology file in preferred direction.
+[11/14 13:40:41     16s] Generated pitch 0.19 in M2 is different from 0.2 defined in technology file in unpreferred direction.
+[11/14 13:40:41     16s] Generated pitch 0.2 in M1 is different from 0.19 defined in technology file in unpreferred direction.
+[11/14 13:40:44     16s] Extraction setup Delayed 
+[11/14 13:40:44     16s] *Info: initialize multi-corner CTS.
+[11/14 13:40:47     16s] Ending "SetAnalysisView" (total cpu=0:00:00.1, real=0:00:03.0, peak res=892.6M, current mem=614.7M)
+[11/14 13:40:47     16s] Tech dependent Parameter, Build TLibAnalyzer for: cellAreaConsiderPadding
+[11/14 13:40:48     16s] 
+[11/14 13:40:48     16s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) in restoreDesign Begin ...
+[11/14 13:40:48     16s] Summary for sequential cells identification: 
+[11/14 13:40:48     16s]   Identified SBFF number: 94
+[11/14 13:40:48     16s]   Identified MBFF number: 0
+[11/14 13:40:48     16s]   Identified SB Latch number: 0
+[11/14 13:40:48     16s]   Identified MB Latch number: 0
+[11/14 13:40:48     16s]   Not identified SBFF number: 24
+[11/14 13:40:48     16s]   Not identified MBFF number: 0
+[11/14 13:40:48     16s]   Not identified SB Latch number: 0
+[11/14 13:40:48     16s]   Not identified MB Latch number: 0
+[11/14 13:40:48     16s]   Number of sequential cells which are not FFs: 32
+[11/14 13:40:48     16s] Total number of combinational cells: 317
+[11/14 13:40:48     16s] Total number of sequential cells: 150
+[11/14 13:40:48     16s] Total number of tristate cells: 10
+[11/14 13:40:48     16s] Total number of level shifter cells: 0
+[11/14 13:40:48     16s] Total number of power gating cells: 0
+[11/14 13:40:48     16s] Total number of isolation cells: 0
+[11/14 13:40:48     16s] Total number of power switch cells: 0
+[11/14 13:40:48     16s] Total number of pulse generator cells: 0
+[11/14 13:40:48     16s] Total number of always on buffers: 0
+[11/14 13:40:48     16s] Total number of retention cells: 0
+[11/14 13:40:48     16s] List of usable buffers: BUFX2 BUFX12 BUFX16 BUFX20 CLKBUFX2 BUFX3 BUFX4 CLKBUFX12 CLKBUFX16 CLKBUFX20 CLKBUFX4 CLKBUFX6 CLKBUFX8 BUFX8 CLKBUFX3 BUFX6
+[11/14 13:40:48     16s] Total number of usable buffers: 16
+[11/14 13:40:48     16s] List of unusable buffers:
+[11/14 13:40:48     16s] Total number of unusable buffers: 0
+[11/14 13:40:48     16s] List of usable inverters: CLKINVX1 CLKINVX2 CLKINVX12 CLKINVX16 CLKINVX20 CLKINVX3 INVX1 CLKINVX4 CLKINVX6 INVX12 INVX2 INVX3 CLKINVX8 INVX20 INVX4 INVX6 INVX16 INVXL INVX8
+[11/14 13:40:48     16s] Total number of usable inverters: 19
+[11/14 13:40:48     16s] List of unusable inverters:
+[11/14 13:40:48     16s] Total number of unusable inverters: 0
+[11/14 13:40:48     16s] List of identified usable delay cells: DLY1X4 DLY2X4 DLY3X4 DLY1X1 DLY4X1 DLY2X1 DLY3X1 DLY4X4
+[11/14 13:40:48     16s] Total number of identified usable delay cells: 8
+[11/14 13:40:48     16s] List of identified unusable delay cells:
+[11/14 13:40:48     16s] Total number of identified unusable delay cells: 0
+[11/14 13:40:48     16s] 
+[11/14 13:40:48     16s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) in restoreDesign End ...
+[11/14 13:40:48     16s] 
+[11/14 13:40:48     16s] TimeStamp Deleting Cell Server Begin ...
+[11/14 13:40:48     16s] 
+[11/14 13:40:48     16s] TimeStamp Deleting Cell Server End ...
+[11/14 13:40:48     16s] Ending "Cell type marking" (total cpu=0:00:00.0, real=0:00:00.0, peak res=622.1M, current mem=622.1M)
+[11/14 13:40:48     16s] 
+[11/14 13:40:48     16s] TimeStamp Creating Cell Server ...(0, 0, 0, 0) in restoreDesign Begin ...
+[11/14 13:40:48     16s] Summary for sequential cells identification: 
+[11/14 13:40:48     16s]   Identified SBFF number: 94
+[11/14 13:40:48     16s]   Identified MBFF number: 0
+[11/14 13:40:48     16s]   Identified SB Latch number: 0
+[11/14 13:40:48     16s]   Identified MB Latch number: 0
+[11/14 13:40:48     16s]   Not identified SBFF number: 24
+[11/14 13:40:48     16s]   Not identified MBFF number: 0
+[11/14 13:40:48     16s]   Not identified SB Latch number: 0
+[11/14 13:40:48     16s]   Not identified MB Latch number: 0
+[11/14 13:40:48     16s]   Number of sequential cells which are not FFs: 32
+[11/14 13:40:48     16s] 
+[11/14 13:40:48     16s] Trim Metal Layers:
+[11/14 13:40:48     16s]  Visiting view : func-slow_maxrc
+[11/14 13:40:48     16s]    : PowerDomain = none : Weighted F : unweighted  = 25.10 (1.000) with rcCorner = 0
+[11/14 13:40:48     16s]    : PowerDomain = none : Weighted F : unweighted  = 18.40 (1.000) with rcCorner = -1
+[11/14 13:40:48     16s]  Visiting view : func-slow_maxrc
+[11/14 13:40:48     16s]    : PowerDomain = none : Weighted F : unweighted  = 25.10 (1.000) with rcCorner = 0
+[11/14 13:40:48     16s]    : PowerDomain = none : Weighted F : unweighted  = 18.40 (1.000) with rcCorner = -1
+[11/14 13:40:48     16s] 
+[11/14 13:40:48     16s] TimeStamp Creating Cell Server ...(0, 0, 0, 0) in restoreDesign End ...
+[11/14 13:40:48     16s] 
+[11/14 13:40:48     16s] TimeStamp Deleting Cell Server Begin ...
+[11/14 13:40:48     16s] 
+[11/14 13:40:48     16s] TimeStamp Deleting Cell Server End ...
+[11/14 13:40:49     16s] (stylus_db): Initialized design 'dtmf_recvr_core'
+[11/14 13:40:49     16s] (stylus_db): Load Metric file ...
+[11/14 13:40:49     16s] % Begin Load Metric file (date=11/14 13:40:49, mem=847.3M)
+[11/14 13:40:50     16s] % End Load Metric file (date=11/14 13:40:50, total cpu=0:00:00.0, real=0:00:01.0, peak res=848.6M, current mem=848.6M)
+[11/14 13:40:50     16s] (stylus_db): Setting Root attributes ...
+[11/14 13:40:50     16s] (stylus_db): Set 9 attributes of Root 
+[11/14 13:40:50     16s] % Begin Set DB preserves (date=11/14 13:40:50, mem=849.0M)
+[11/14 13:40:50     16s] (stylus_db): Setting preserves on design objects ...
+[11/14 13:40:51     16s] (stylus_db): Set 10 preserves of design objects
+[11/14 13:40:51     16s] % End Set DB preserves (date=11/14 13:40:51, total cpu=0:00:00.0, real=0:00:01.0, peak res=849.3M, current mem=849.3M)
+[11/14 13:40:51     16s] % Begin Load Timing views and constraints (date=11/14 13:40:51, mem=849.3M)
+[11/14 13:40:51     16s] (stylus_db): Read MMMC timing views ...
+[11/14 13:40:51     16s] Ending "Binding Checks" (total cpu=0:00:00.0, real=0:00:00.0, peak res=849.3M, current mem=849.3M)
+[11/14 13:40:51     16s] Reading timing constraints file './iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.mmmc/modes/func/func.sdc.gz' ...
+[11/14 13:40:51     16s] Current (total cpu=0:00:16.8, real=0:00:45.0, peak res=892.6M, current mem=866.8M)
+[11/14 13:40:52     16s] **WARN: (TCLCMD-1461):	Skipped unsupported command: set_units (File ./iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.mmmc/modes/func/func.sdc.gz, Line 9).
+[11/14 13:40:52     16s] 
+[11/14 13:40:52     16s] **WARN: (TCLCMD-1461):	Skipped unsupported command: set_units (File ./iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.mmmc/modes/func/func.sdc.gz, Line 10).
+[11/14 13:40:52     16s] 
+[11/14 13:40:52     16s] dtmf_recvr_core
+[11/14 13:40:53     16s] Multithreaded Timing Analysis is initialized with 8 threads
+[11/14 13:40:53     16s]  (File ./iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.mmmc/modes/func/func.sdc.gz, Line 18).
+[11/14 13:40:53     16s] 
+[11/14 13:40:54     16s] **WARN: (TCLCMD-1531):	'create_clock' has been applied on hierarchical pin 'TEST_CONTROL_INST/m_clk' (File ./iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.mmmc/modes/func/func.sdc.gz, Line 18).
+[11/14 13:40:54     16s] 
+[11/14 13:40:54     16s] **WARN: (TCLCMD-1531):	'create_clock' has been applied on hierarchical pin 'TEST_CONTROL_INST/m_rcc_clk' (File ./iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.mmmc/modes/func/func.sdc.gz, Line 19).
+[11/14 13:40:54     16s] 
+[11/14 13:40:54     16s] **WARN: (TCLCMD-1531):	'create_clock' has been applied on hierarchical pin 'TEST_CONTROL_INST/m_spi_clk' (File ./iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.mmmc/modes/func/func.sdc.gz, Line 20).
+[11/14 13:40:54     16s] 
+[11/14 13:40:54     16s] **WARN: (TCLCMD-1531):	'create_clock' has been applied on hierarchical pin 'TEST_CONTROL_INST/m_dsram_clk' (File ./iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.mmmc/modes/func/func.sdc.gz, Line 21).
+[11/14 13:40:54     16s] 
+[11/14 13:40:54     16s] **WARN: (TCLCMD-1531):	'create_clock' has been applied on hierarchical pin 'TEST_CONTROL_INST/m_ram_clk' (File ./iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.mmmc/modes/func/func.sdc.gz, Line 22).
+[11/14 13:40:54     16s] 
+[11/14 13:40:54     16s] **WARN: (TCLCMD-1531):	'create_clock' has been applied on hierarchical pin 'TEST_CONTROL_INST/m_digit_clk' (File ./iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.mmmc/modes/func/func.sdc.gz, Line 23).
+[11/14 13:40:54     16s] 
+[11/14 13:40:54     16s] **WARN: (TCLCMD-1531):	'set_false_path' has been applied on hierarchical pin 'PM_INST/clk_enable' (File ./iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.mmmc/modes/func/func.sdc.gz, Line 28).
+[11/14 13:40:54     16s] 
+[11/14 13:40:55     16s] INFO (CTE): Reading of timing constraints file ./iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.mmmc/modes/func/func.sdc.gz completed, with 9 WARNING
+[11/14 13:40:55     17s] Ending "Constraint file reading stats" (total cpu=0:00:00.2, real=0:00:04.0, peak res=965.4M, current mem=965.3M)
+[11/14 13:40:55     17s] Current (total cpu=0:00:17.0, real=0:00:49.0, peak res=965.4M, current mem=965.4M)
+[11/14 13:40:55     17s] **WARN: (TA-976):	Path groups asserted by the group_path constraint are considered by the software to be global in nature - they cannot be restricted to specific constraint modes. Due to this restriction, the group_path constraint is not supported directly in the constraint files which are configured in mode-specific commands such as create_constraint_mode. The current group_path entry will be ignored. You can enter the group_path constraint interactively or as part of a general command script -  where it will be interpreted as global and will be in effect for all modes.
+[11/14 13:40:55     17s] % End Load Timing views and constraints (date=11/14 13:40:55, total cpu=0:00:00.3, real=0:00:04.0, peak res=965.5M, current mem=965.5M)
+[11/14 13:40:55     17s] (stylus_db): Load additional timing constraints ...
+[11/14 13:40:55     17s] % Begin Load Additional Timing constraints (date=11/14 13:40:55, mem=965.6M)
+[11/14 13:40:55     17s] Loading timing derate file ./iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.mmmc/delayCorner/slow_maxrc/timingderate.sdc.gz ...
+[11/14 13:40:55     17s] Current (total cpu=0:00:17.0, real=0:00:49.0, peak res=965.7M, current mem=965.2M)
+[11/14 13:40:56     17s] INFO (CTE): Constraints read successfully.
+[11/14 13:40:56     17s] Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:01.0, peak res=965.5M, current mem=965.5M)
+[11/14 13:40:56     17s] Current (total cpu=0:00:17.1, real=0:00:50.0, peak res=965.7M, current mem=965.5M)
+[11/14 13:40:56     17s] Loading path adjust file ./iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.mmmc/pathadjust.sdc.gz ...
+[11/14 13:40:56     17s] Current (total cpu=0:00:17.1, real=0:00:50.0, peak res=965.7M, current mem=965.5M)
+[11/14 13:40:56     17s] INFO (CTE): Constraints read successfully.
+[11/14 13:40:56     17s] Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=965.8M, current mem=965.8M)
+[11/14 13:40:56     17s] Current (total cpu=0:00:17.2, real=0:00:50.0, peak res=965.8M, current mem=965.8M)
+[11/14 13:40:56     17s] % End Load Additional Timing constraints (date=11/14 13:40:56, total cpu=0:00:00.1, real=0:00:01.0, peak res=965.9M, current mem=965.9M)
+[11/14 13:40:56     17s] (stylus_db): Couldn't load power-intent, (dtmf_recvr_core.cpf or dtmf_recvr_core.upf doesn't exists)
+[11/14 13:40:56     17s] (stylus_db): Couldn't commit power-intent, (dtmf_recvr_core.cpf or dtmf_recvr_core.upf doesn't exists)
+[11/14 13:40:56     17s] (stylus_db): Load DEF file ...
+[11/14 13:40:56     17s] % Begin Load DEF (date=11/14 13:40:56, mem=966.0M)
+[11/14 13:40:56     17s] Reading DEF file './iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.def.gz', current time is Fri Nov 14 13:40:56 2025 ...
+[11/14 13:40:58     17s] --- DIVIDERCHAR '/'
+[11/14 13:40:58     17s] --- UnitsPerDBU = 1.0000
+[11/14 13:40:59     17s] Horizontal Layer M1 offset = 190 (guessed)
+[11/14 13:40:59     17s] Vertical Layer M2 offset = 200 (derived)
+[11/14 13:40:59     17s] Suggestion: specify LAYER OFFSET in LEF file
+[11/14 13:40:59     17s] Reason: hard to extract LAYER OFFSET from standard cells
+[11/14 13:40:59     17s] Start create_tracks
+[11/14 13:40:59     17s] Generated pitch 0.5 in M11 is different from 0.48 defined in technology file in unpreferred direction.
+[11/14 13:40:59     17s] Generated pitch 0.5 in M11 is different from 0.48 defined in technology file in preferred direction.
+[11/14 13:40:59     17s] Generated pitch 0.4 in M10 is different from 0.48 defined in technology file in unpreferred direction.
+[11/14 13:40:59     17s] Generated pitch 0.5 in M10 is different from 0.48 defined in technology file in preferred direction.
+[11/14 13:40:59     17s] Generated pitch 0.2 in M9 is different from 0.33 defined in technology file in unpreferred direction.
+[11/14 13:40:59     17s] Generated pitch 0.4 in M9 is different from 0.33 defined in technology file in preferred direction.
+[11/14 13:40:59     17s] Generated pitch 0.19 in M2 is different from 0.2 defined in technology file in unpreferred direction.
+[11/14 13:40:59     17s] Generated pitch 0.2 in M1 is different from 0.19 defined in technology file in unpreferred direction.
+[11/14 13:40:59     17s] --- DIEAREA (0 0) (1600000 1000000)
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 347: OffMGrid: Component location (848308, 146064) of inst PM_INST/clk_enable_reg_reg is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 349: OffMGrid: Component location (849979, 103451) of inst PM_INST/counter_reg\[0\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 351: OffMGrid: Component location (848999, 116775) of inst PM_INST/counter_reg\[1\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 353: OffMGrid: Component location (851446, 135027) of inst PM_INST/power_state_reg\[0\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 355: OffMGrid: Component location (837951, 137257) of inst PM_INST/power_state_reg\[1\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 357: OffMGrid: Component location (839806, 114342) of inst PM_INST/power_state_reg\[2\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 359: OffMGrid: Component location (791952, 13282) of inst ARB_INST_dma_grant_reg is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 361: OffMGrid: Component location (769538, 201) of inst ARB_INST_present_state_reg\[0\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 363: OffMGrid: Component location (779253, 75) of inst ARB_INST_present_state_reg\[1\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 365: OffMGrid: Component location (762236, 7112) of inst ARB_INST_present_state_reg\[2\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 367: OffMGrid: Component location (793071, 61) of inst ARB_INST_tdsp_grant_reg is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 369: OffMGrid: Component location (803102, 394306) of inst DIGIT_REG_INST_digit_out_reg\[0\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 371: OffMGrid: Component location (811541, 390311) of inst DIGIT_REG_INST_digit_out_reg\[1\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 373: OffMGrid: Component location (820618, 125563) of inst DIGIT_REG_INST_digit_out_reg\[2\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 375: OffMGrid: Component location (808185, 120402) of inst DIGIT_REG_INST_digit_out_reg\[3\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 377: OffMGrid: Component location (818838, 121677) of inst DIGIT_REG_INST_digit_out_reg\[4\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 379: OffMGrid: Component location (798687, 124611) of inst DIGIT_REG_INST_digit_out_reg\[5\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 381: OffMGrid: Component location (809448, 124335) of inst DIGIT_REG_INST_digit_out_reg\[6\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 383: OffMGrid: Component location (795885, 398417) of inst DIGIT_REG_INST_digit_out_reg\[7\] is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **ERROR: (IMPDF-28):	Line 385: OffMGrid: Component location (792343, 394171) of inst DIGIT_REG_INST_flag_out_reg is not on Manufacturing Grid.
+[11/14 13:40:59     17s] **WARN: (EMS-27):	Message (IMPDF-28) has exceeded the current message display limit of 20.
+[11/14 13:40:59     17s] To increase the message display limit, refer to the product command reference manual.
+[11/14 13:40:59     17s] DEF file './iSpatial_outputs/invs_tmp_dir/genus2invs_db/cmn/dtmf_recvr_core.def.gz' is parsed, current time is Fri Nov 14 13:40:59 2025.
+[11/14 13:40:59     17s] Extracting standard cell pins and blockage ...... 
+[11/14 13:40:59     17s] Pin and blockage extraction finished
+[11/14 13:40:59     17s] Updating the floorplan ...
+[11/14 13:41:00     17s] % End Load DEF (date=11/14 13:41:00, total cpu=0:00:00.1, real=0:00:04.0, peak res=968.1M, current mem=967.9M)
+[11/14 13:41:00     17s] % Begin Set route_types (date=11/14 13:41:00, mem=967.9M)
+[11/14 13:41:00     17s] (stylus_db): Setting route_types  ...
+[11/14 13:41:00     17s] % End Set route_types (date=11/14 13:41:00, total cpu=0:00:00.0, real=0:00:00.0, peak res=968.4M, current mem=968.4M)
+[11/14 13:41:00     17s] % Begin Set power_domain attributes (date=11/14 13:41:00, mem=968.4M)
+[11/14 13:41:00     17s] (stylus_db): Setting power_domain attributes ...
+[11/14 13:41:00     17s] % End Set power_domain attributes (date=11/14 13:41:00, total cpu=0:00:00.0, real=0:00:00.0, peak res=968.4M, current mem=968.4M)
+[11/14 13:41:00     17s] (stylus_db): Couldn't load SDP file, (file doesn't exists)
+[11/14 13:41:00     17s] % Begin Generate Vias (date=11/14 13:41:00, mem=968.4M)
+[11/14 13:41:00     17s] (stylus_db): Generate advanced rule Vias ...
+[11/14 13:41:01     17s] Start generating vias ..
+[11/14 13:41:01     17s] #No via in the lib
+[11/14 13:41:01     17s] #create default rule from bind_ndr_rule rule=0x2b30426bba80 0x2b30488c2940
+[11/14 13:41:01     17s] ### import design signature (1): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1
+[11/14 13:41:01     17s] #Skip building auto via since it is not turned on.
+[11/14 13:41:02     17s] Via generation completed.
+[11/14 13:41:02     17s]   WARNING: No via cells found from tech LEF. Attempting auto generation of vias.
+[11/14 13:41:02     17s] (stylus_db): Generate Vias ...
+[11/14 13:41:02     17s] Start generating vias ...
+[11/14 13:41:02     17s] Generating vias for default rule ...
+[11/14 13:41:02     17s] Total 108 vias inserted to default rule.
+[11/14 13:41:02     17s] Via generation for default rule completed.
+[11/14 13:41:02     17s] Generating vias for nondefault rule VLMDefaultSetup ...
+[11/14 13:41:02     17s] Total 96 vias added to nondefault rule VLMDefaultSetup
+[11/14 13:41:02     17s] Via generation for nondefault rule VLMDefaultSetup completed.
+[11/14 13:41:02     17s] Via generation completed successfully.
+[11/14 13:41:02     17s] % End Generate Vias (date=11/14 13:41:02, total cpu=0:00:00.1, real=0:00:02.0, peak res=975.9M, current mem=973.8M)
+[11/14 13:41:02     17s] % Begin Set attributes (date=11/14 13:41:02, mem=973.8M)
+[11/14 13:41:02     17s] (stylus_db): Setting attributes on design objects ...
+[11/14 13:41:02     17s] (stylus_db): Set 1381 attributes of design objects
+[11/14 13:41:02     17s] % End Set attributes (date=11/14 13:41:02, total cpu=0:00:00.0, real=0:00:00.0, peak res=974.1M, current mem=974.1M)
+[11/14 13:41:02     17s] (stylus_db): Couldn't load RC preroute patterns, (dtmf_recvr_core.extraction/ doesn't exists)
+[11/14 13:41:02     17s] Extraction setup Started 
+[11/14 13:41:02     17s] 
+[11/14 13:41:02     17s] Trim Metal Layers:
+[11/14 13:41:02     17s] Initializing multi-corner RC extraction with 1 active RC Corners ...
+[11/14 13:41:02     17s] Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+[11/14 13:41:02     17s] __QRC_SADV_USE_LE__ is set 0
+[11/14 13:41:03     17s] **ERROR: (IMPEXT-1211):	Extraction engine failed with the message: Failed to decrypt the file
+[11/14 13:41:03     17s] "/home/shadab/shadab/AdvGenusCUI_labs/MMMC/work/../LIB/qrcTechFile".
+[11/14 13:41:03     17s] It contains binary characters after applying the decryption algorithm. If
+[11/14 13:41:03     17s] it were a valid encrypted file, it would not contain binary characters.
+[11/14 13:41:03     17s] .
+[11/14 13:41:04     17s] ERROR: Exception catched in Cti from Cti_Tech constuctor for file '/home/shadab/shadab/AdvGenusCUI_labs/MMMC/work/../LIB/qrcTechFile'.
+[11/14 13:41:04     17s] Failed to decrypt the file
+[11/14 13:41:04     17s] "/home/shadab/shadab/AdvGenusCUI_labs/MMMC/work/../LIB/qrcTechFile".
+[11/14 13:41:04     17s] It contains binary characters after applying the decryption algorithm. If it were a valid encrypted file, it would not contain binary characters.
+[11/14 13:41:04     17s] The file is probably corrupted and can not be used.
+[11/14 13:41:04     17s] 
+[11/14 13:41:04     17s] 
+[11/14 13:41:04     17s] *** Memory Usage v#1 (Current mem = 1382.738M, initial mem = 461.031M) ***
+[11/14 13:41:04     17s] 
+[11/14 13:41:04     17s] *** Summary of all messages that are not suppressed in this session:
+[11/14 13:41:04     17s] Severity  ID               Count  Summary                                  
+[11/14 13:41:04     17s] ERROR     IMPDF-28           512  Line %ld: OffMGrid: %s (%d, %d) %s %s is...
+[11/14 13:41:04     17s] WARNING   IMPLF-200           69  Pin '%s' in macro '%s' has no ANTENNAGAT...
+[11/14 13:41:04     17s] WARNING   IMPLF-201           52  Pin '%s' in macro '%s' has no ANTENNADIF...
+[11/14 13:41:04     17s] ERROR     IMPEXT-1211          1  Extraction engine failed with the messag...
+[11/14 13:41:04     17s] WARNING   IMPVL-159          956  Pin '%s' of cell '%s' is defined in LEF ...
+[11/14 13:41:04     17s] WARNING   TA-976               1  Path groups asserted by the group_path c...
+[11/14 13:41:04     17s] WARNING   TCLCMD-1461          2  Skipped unsupported command: %s          
+[11/14 13:41:04     17s] WARNING   TCLCMD-1531          7  '%s' has been applied on hierarchical pi...
+[11/14 13:41:04     17s] *** Message Summary: 1087 warning(s), 513 error(s)
+[11/14 13:41:04     17s] 
+[11/14 13:41:04     17s] --- Ending "Innovus" (totcpu=0:00:17.4, real=0:00:58.0, mem=1382.7M) ---

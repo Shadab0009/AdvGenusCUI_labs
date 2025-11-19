@@ -1,0 +1,706 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+report_timing(1)                                General Commands Manual                                report_timing(1)
+
+
+
+Name
+       report_timing
+
+Syntax
+       report_timing        [-fields        <column_list>]        [-output_format        {text|gtd}]        [-path_type
+       {full|summary|full_clock|endpoint}] [-split_delay | -stage_delay] [-hpins]  [-nets]  [-physical]  [-user_derate]
+       [-user_mean_derate]        [-user_sigma_derate]       [{-from       |       -from_fall       |       -from_rise}
+       {<inst>|<hsinst>|<external_delay>|<clock>|<port>|<pin>}...]    [-through   {<inst>|<hsinst>|<port>|<pin>}...]...
+       [-through_fall   {<inst>|<hsinst>|<port>|<pin>}...]...    [-through_rise   {<inst>|<hsinst>|<port>|<pin>}...]...
+       [{-to|-to_fall|-to_rise}
+         {<inst>|<hsinst>|<external_delay>|<clock>|<port>|<pin>}...]               [{-capture_clock_pins              |
+       -capture_clock_pins_fall_clock     |    -capture_clock_pins_rise_clock    |    -capture_clock_pins_fall_pin    |
+       -capture_clock_pins_rise_pin}  {<pin>|<hpin>}...]   [-max_paths  <integer>  |  -nworst  <integer>]  [[-max_slack
+       <integer>]   [-min_slack  <integer>]  |  -unconstrained  ]  [-logic_levels  <integer>]  [-logic_levels_tcl_list]
+       [-skip_buf]  [-skip_inv]   [-exception_data]   [-exceptions   <exceptions>]   [-group   <group_list>]   [-domain
+       <clock_domain>]   [-views   <analysis_view>]   [-paths   <string>]  [-timing_path  <path>]  [-timing_bin  <bin>]
+       [-collection] [-gui] [-incr_derate] [> <file>]
+
+Description
+       Generates a timing report of the current design. By default, the report gives a detailed view  of  the  critical
+       path  of the current design. If the current session has multiple designs, use the vcd command to navigate to the
+       desired design to generate the report. You can also generate a report on  possible  timing  constraint  problems
+       (timing lint) or view slack at endpoints.
+
+       Note: All values are always expressed in picoseconds. This unit cannot be changed.
+
+   Important
+       When  Genus  detects  a  combinational  feedback loop, it inserts a buffer from the technology library as a loop
+       breaker instance before it performs timing analysis. To add the loop breaker, Genus might first need to uniquify
+       a hierarchical instance which can result in a change in the netlist. As the module and instance name can change,
+       this can affect your scripts and your database search.
+
+       Where applicable, special footnotes are used as shown in the table below to enhance the usability of the report.
+
+
+       Footnote
+              Meaning
+
+       (*)    Zero Slack Borrow Limit = Maximum amount that can be borrowed without violating  timing  on  the  lending
+              side
+
+       (@)    Annotated capacitance
+
+       (#)    NDR net
+
+       (a)    Net has asynchronous load pins which are being considered ideal
+
+       (b)    Timing paths are broken
+
+       (B)    Net has high fanout (fanout >= 1000)
+
+       (C)    Cell belongs to congested region (applies only to physical flow)
+
+       (e)    Net has extra wire length
+
+       (H)    Estimated wire delay based on physical-aware mapping using virtual buffering as needed.
+
+       (i)    Net is ideal
+
+       (m)    Attribute cell_delay_multiplier is modified for this library cell
+
+       (P)    Instance is preserved
+
+       (p)    Instance is preserved but may be resized
+
+       (u)    Net has unmapped pin(s)
+
+       (V)    Net with virtual buffer(s)
+
+
+Parameters
+       -capture_clock_pins {<pin>|<hpin>}
+              Specifies  a  Tcl list of sequential clock pins that capture data. This option can be useful with complex
+              sequential cells such as RAMs that have multiple clock pins.
+
+       -capture_clock_pins_fall_clock {<pin>|<hpin>}
+              Specifies a Tcl list of sequential clock pins that capture data at the falling edge of  the  ideal  clock
+              waveform.  This  option can be useful with complex sequential cells such as RAMs that have multiple clock
+              pins.
+
+       -capture_clock_pins_fall_pin {<pin>|<hpin>}
+              Specifies a Tcl list of sequential clock pins that capture data at the fall transitions of the  specified
+              sequential  clock  pin.  This  option  can be useful with complex sequential cells such as RAMs that have
+              multiple clock pins.
+
+       -capture_clock_pins_rise_clock {<pin>|<hpin>}
+              Specifies a Tcl list of sequential clock pins that capture data at the rising edge  of  the  ideal  clock
+              waveform.
+
+       -capture_clock_pins_rise_pin {<pin>|<hpin>}
+              Specifies  a Tcl list of sequential clock pins that capture data at the rise transitions of the specified
+              sequential clock pin.
+
+       -collection
+              Specifies to return a collection of timing paths.
+
+       -domain <clock_domain>
+              Restricts the paths to the specified clock domain.
+
+       -exceptions <exceptions>
+              Reports only paths to which one of the specified exceptions applies.
+
+       -exception_data
+              Displays the exception cross-linking information.
+
+       -fields <column_list>
+              Formats the report according to the <column_list>. The <column_list> specifies which columns  to  display
+              in the timing report and the order in which they should appear. Valid column names are:
+
+              aocv_derate--aocv derating information
+
+              arc--timing arc for which the timing information was applied
+
+              arrival--arrival time at a leaf cell
+
+              cell--cell type, exception type
+
+              delay--delay through a leaf cell
+
+              edge--rising or falling edge
+
+              fanout--fanout of leaf cells
+
+              flags--flags associated with the column timing point.
+
+              incr_derate--incr derating information
+
+              instance_location--instance location
+
+              lib_set--library set of the cell
+
+              load--load of the leaf cells
+
+              module--name of the subdesign
+
+              pin_location--pin location
+
+              power_domain--power_domain associated with the object
+
+              socv_derate--socv spatial derating information
+
+              timing_point--names of the pins
+
+              total_derate--total derating information
+
+              transition--slew of the leaf cell outputs
+
+              user_derate--derating information
+
+              user_mean_derate--derating information
+
+              user_sigma_derate--derating information
+
+              voltage--voltage
+
+              wire_length--wire length
+
+       <file> Specifies the name of the file to which to write the report.
+
+       -from {<inst>|<hinst>|<external_delay>|<clock>|<port>|<pin>|<hpin>}
+              Specifies  a  Tcl list of start points for the paths. The start points can be input ports of your design,
+              clock pins of flip-flops, clock objects, or a combination of these, instances, or input  ports  to  which
+              the specified external delay timing applies.
+
+       -from_fall {<inst>|<hinst>|<external_delay>|<clock>|<port>|<pin>|<hpin>}
+              Specifies  a  Tcl  list  of start points with fall transition at the start point. The start points can be
+              input ports of your design, clock  pins  of  flip-flops,  clock  objects,  or  a  combination  of  these,
+              instances, or input ports to which the specified external delay timing applies.
+
+       -from_rise {<inst>|<hinst>|<external_delay>|<clock>|<port>|<pin>|<hpin>}
+              Specifies  a  Tcl list of start points with a rise transition at the start point. The start points can be
+              input ports of your design, clock  pins  of  flip-flops,  clock  objects,  or  a  combination  of  these,
+              instances, or input ports to which the specified external delay timing applies.
+
+       -group <group_list>
+              Reports paths for the specified path group or cost group.
+
+       -gui   Allows  you  to  create  a  detailed timing report in the GUI without having to use the menu commands. By
+              using this option from the command line you can fine-tune the report using all command-line options which
+              are not all available in the dialogs.
+
+              This option has only effect when you run the tool in GUI mode.
+
+       -hpins Displays the hierarchical pins in the data path.
+
+       -incr_derate
+              Controls the display of an additional column for the incr_derate values in the timing report.
+
+       -logic_levels <integer>
+              Specifies the number of paths to report in the output.
+
+       -logic_levels_tcl_list
+              Returns  the start and end points, and the number of levels of logic for the number of top paths reported
+              in Tcl format.
+
+       -max_paths <integer>
+              Specifies the maximum number of paths to report.
+
+              Default: the value of -nworst
+
+       -max_slack <integer>
+              Reports only paths with a slack smaller than the specified number. The slack is reported in picoseconds.
+
+              This option cannot be combined with the -unconstrained option.
+
+       -min_slack <integer>
+              Reports only paths with a slack greater than the specified number. The slack is reported in picoseconds.
+
+              This option cannot be combined with the -unconstrained option.
+
+       -nets  Adds a row to the "Timing Point" field column to display the net names.
+
+       -nworst <integer>
+              Specifies the maximum number of paths to report to each endpoint.
+
+              Default: 1
+
+       -output_format {text|gtd}
+              Specifies whether to create the report in machine-readable format or in text format.
+
+              gtd--Generates the report in machine readable format. This is a file format used for representing  timing
+              information  that can be understood by the Global Timing Debug (GTD) viewer in Innovus. The GTD viewer in
+              Innovus parses this file and represents the timing information in graphical format. This helps illustrate
+              the  total slack, failing paths, components contributing the most delay in each path, the total number of
+              violations, and more in the design.
+
+              Default: text
+
+       -path_type {full|summary|full_clock|endpoint]
+              Specifies the format of the report by path type:
+
+              endpoint--Generates an end point report for each path consisting of an endpoint,  cause,  slack,  arrival
+              time, required time, and phase.
+
+              full--Generates  a  report  that  displays  the  full  path  with  accompanying  required  time and slack
+              calculation.
+
+              full_clock--Reports the full clock path (Other End Path) in addition to the full data path (Timing  Path)
+              if the path reported ends at a timing check.
+
+              summary--Generates  a  summary  report for each path consisting of a start point, endpoint, cause, slack,
+              arrival time, required time, and phase.
+
+              Default: full
+
+       -paths <string>
+              Reports  only  the  specified  timing  restricted  paths.  Create   the   string   argument   using   the
+              set_path_specification command.
+
+       -physical
+              Reports physical information, like the x, y location.
+
+       -skip_buf
+              Excludes buffers from the logic level count.
+
+       -skip_inv
+              Excludes inverters from the logic level count.
+
+       -split_delay
+              Displays both drivers and loads in the data path.
+
+       -stage_delay
+              Displays only the drivers in the data path.
+
+       -through {inst|hinst|port| pin|hpin}
+              Specifies  a Tcl list of a sequence of points that a path must traverse. Points to traverse can be ports,
+              hierarchical pins, pins on a sequential/mapped combinational cells,  or  sequential/mapped  combinational
+              instances.
+
+              You  can  repeat the -through option to require that a path first must traverse one of the objects in the
+              first set, then pass through one of the objects in the second set, and so on. You can also  combine  this
+              option with the -through_fall and -through_rise options.
+
+       -through_fall {inst|hinst|port| pin|hpin}
+              Specifies  a  Tcl list of a sequence of points that have a fall transition and that a path must traverse.
+              Points to traverse can be ports, hierarchical pins, pins on a sequential/mapped combinational  cells,  or
+              sequential/mapped combinational instances.
+
+              You  can repeat the -through_fall option to require that a path first must traverse one of the objects in
+              the first set, then pass through one of the objects in the second set, and so on. You  can  also  combine
+              this option with the -through and -through_rise options.
+
+       -through_rise {inst|hinst|port| pin|hpin}
+              Specifies  a  Tcl list of a sequence of points that have a rise transition and that a path must traverse.
+              Points to traverse can be ports, hierarchical pins, pins on a sequential/mapped combinational  cells,  or
+              sequential/mapped combinational instances.
+
+              You  can repeat the -through_rise option to require that a path first must traverse one of the objects in
+              the first set, then pass through one of the objects in the second set, and so on. You  can  also  combine
+              this option with the -through and -through_fall options.
+
+       -timing_bin <bin>
+              Reports the timing for all paths in the specified timing bin.
+
+              The timing bin must have been previously created with the create_timing_bin command.
+
+              This option can only be used in conjunction with the -max_paths and -gui_phys options.
+
+       -timing_path <path>
+              Reports the timing for the specified timing path.
+
+              This timing path must be part of a timing bin.
+
+       -to {<inst>|<hinst>|<external_delay>|<clock>|<port>|<pin>|<hpin>}
+              Specifies  a  Tcl  list  of  end points for the paths. The end points can be output ports of your design,
+              input pins of flip-flops, clock objects, or a combination of these, instances, or output ports  to  which
+              the specified external delay timing exception applies.
+
+       -to_fall {<inst>|<hinst>|<external_delay>|<clock>|<port>|<pin>|<hpin>}
+              Specifies  a Tcl list of end points with a fall transition at the end point. The end points can be output
+              ports of your design, input pins of flip-flops, clock objects, or a combination of these,  instances,  or
+              output ports to which the specified external delay timing exception applies.
+
+       -to_rise {<inst>|<hinst>|<external_delay>|<clock>|<port>|<pin>|<hpin>}
+              Specifies  a Tcl list of end points with a rise transition at the end point. The end points can be output
+              ports of your design, input pins of flip-flops, clock objects, or a combination of these,  instances,  or
+              output ports to which the specified external delay timing exception applies.
+
+       -unconstrained
+              Reports  only  the  unconstrained  paths (paths with no slack). Each signal arriving at the path end node
+              which does not have a matching required time, results in an unconstrained path.
+
+       -user_derate
+              Controls the display of an additional column for the user derating values in the timing report.
+
+       -user_mean_derate
+              Controls the display of an additional column for the user mean derating values in the timing report.
+
+       -user_sigma_derate
+              Controls the display of an additional column for the user sigma derating values in the timing report.
+
+       -views <analysis_view>
+              Specifies the <analysis_view> that the report should be restricted to.
+
+
+Examples
+        * The following command reports only the worst path being launched by clock clk1.
+
+       @genus:root: n> report_timing -paths [specify_paths -from clk1]
+
+        * The following example reports the slack at the four most-constrained endpoints.
+
+       @genus:root: alu> report timing -endpoints -num_paths 4
+       ============================================================
+         ...
+       ============================================================
+
+        Slack      Endpoint    Cost Group
+       ----------------------------------------
+         +30ps aluout_reg[7]/D I2C_cg
+        +289ps aluout_reg[6]/D I2C_cg
+        +292ps aluout_reg[5]/D I2C_cg
+        +536ps aluout_reg[4]/D I2C_cg
+
+        * The following example reports the path from input port accum[1] that has the least slack.
+
+       @genus:root: n> report_timing -from [find / -port accum[1]]
+       ============================================================
+         ...
+       ============================================================
+
+           Pin               Type      Fanout  Load  Slew   Delay   Arrival
+                                               (fF)  (ps)    (ps)    (ps)
+       - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+       (clock clock)         capture                                3500 R
+                             adjustments                    -500    3000
+       --------------------------------------------------------------------
+       Exception    : 'path_adjusts/adj_1' path adjust    -500ps
+       Cost Group   : 'I2C_cg' (path_group 'I2C_pg')
+       Timing slack :      30ps
+       Start-point  : accum[1]
+       End-point    : aluout_reg[7]/D
+
+        * The following example generates a report for the worst path to each of the four  most-constrained  endpoints.
+       The extraction of the report shows four different endpoints.
+
+       @genus:design:alu n> report timing -num_paths 4
+       ============================================================
+         ...
+       ============================================================
+
+       path   1:
+
+             Pin            Type       Fanout Load Slew Delay Arrival
+                                              (fF) (ps)  (ps)   (ps)
+       -----------------------------------------------------------------
+       - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+       (clock clock)      capture                                3500 R
+                          adjustments                    -500    3000
+       -----------------------------------------------------------------
+       Exception    : 'path_adjusts/adj_1' path adjust    -500ps
+       Cost Group   : 'I2C_cg' (path_group 'I2C_pg')
+       Timing slack :      30ps
+       Start-point  : accum[1]
+       End-point    : aluout_reg[7]/D
+
+       path   2:
+
+             Pin            Type       Fanout Load Slew Delay Arrival
+                                              (fF) (ps)  (ps)   (ps)
+       -----------------------------------------------------------------
+       -----------------------------------------------------------------
+       Exception    : 'path_adjusts/adj_1' path adjust    -500ps
+       Cost Group   : 'I2C_cg' (path_group 'I2C_pg')
+       Timing slack :     289ps
+       Start-point  : accum[1]
+       End-point    : aluout_reg[6]/D
+
+
+       path   3:
+
+             Pin            Type       Fanout Load Slew Delay Arrival
+                                              (fF) (ps)  (ps)   (ps)
+       -----------------------------------------------------------------
+       -----------------------------------------------------------------
+       Exception    : 'path_adjusts/adj_1' path adjust    -500ps
+       Cost Group   : 'I2C_cg' (path_group 'I2C_pg')
+       Timing slack :     292ps
+       Start-point  : accum[1]
+       End-point    : aluout_reg[5]/D
+
+       path   4:
+
+       -----------------------------------------------------------------
+       -----------------------------------------------------------------
+       Exception    : 'path_adjusts/adj_1' path adjust    -500ps
+       Cost Group   : 'I2C_cg' (path_group 'I2C_pg')
+       Timing slack :     536ps
+       Start-point  : accum[1]
+       End-point    : aluout_reg[4]/D
+
+        * The following example also generates a report for the four worst paths in the current design, but compared to
+       the previous example, all worst paths now have the same endpoint.
+
+       @genus:design:alu n> report timing -num_paths 4 -worst 4
+       ============================================================
+         ...
+       ============================================================
+        path   1:
+
+             Pin            Type       Fanout Load Slew Delay Arrival
+                                              (fF) (ps)  (ps)   (ps)
+       -----------------------------------------------------------------
+       -----------------------------------------------------------------
+
+       Exception    : 'path_adjusts/adj_1' path adjust    -500ps
+       Cost Group   : 'I2C_cg' (path_group 'I2C_pg')
+       Timing slack :      30ps
+       Start-point  : accum[1]
+       End-point    : aluout_reg[7]/D
+
+       path   2:
+
+             Pin            Type       Fanout Load Slew Delay Arrival
+                                              (fF) (ps)  (ps)   (ps)
+       -----------------------------------------------------------------
+       -----------------------------------------------------------------
+
+       Exception    : 'path_adjusts/adj_1' path adjust    -500ps
+       Cost Group   : 'I2C_cg' (path_group 'I2C_pg')
+       Timing slack :      30ps
+       Start-point  : data[1]
+       End-point    : aluout_reg[7]/D
+
+
+       path   3:
+
+             Pin            Type       Fanout Load Slew Delay Arrival
+                                              (fF) (ps)  (ps)   (ps)
+       -----------------------------------------------------------------
+       -----------------------------------------------------------------
+
+       Exception    : 'path_adjusts/adj_1' path adjust    -500ps
+       Cost Group   : 'I2C_cg' (path_group 'I2C_pg')
+       Timing slack :      30ps
+       Start-point  : accum[1]
+       End-point    : aluout_reg[7]/D
+
+       path   4:
+
+             Pin            Type       Fanout Load Slew Delay Arrival
+                                              (fF) (ps)  (ps)   (ps)
+       -----------------------------------------------------------------
+       -----------------------------------------------------------------
+       Exception    : 'path_adjusts/adj_1' path adjust    -500ps
+       Cost Group   : 'I2C_cg' (path_group 'I2C_pg')
+       Timing slack :      30ps
+       Start-point  : data[1]
+       End-point    : aluout_reg[7]/D
+
+        * The following command reports the path with the least slack that uses a multi_cycle exception named mc_2.
+
+       @genus:root: n> report timing -exceptions [find / -exception mc_2]
+
+        * The following example reports only a condensed version of the timing report.
+
+       @genus:root: n> report timing -summary
+
+       ============================================================
+         Generated by:          Genus Synthesis Solution <version>
+         ....
+       ============================================================
+       Timing slack :      30ps
+       Start-point  : accum[1]
+       End-point    : aluout_reg[7]/D
+
+        * The following example illustrate how to use the -gtd option.
+
+       @genus:root: n> report_timing -from ..... -to ..... -gtd > viol.mtarpt
+
+       Open viol.mtarpt in the global timing debug viewer in Innovus.
+
+        * The following example shows the timing report when the -user_derate option is specified. In this example, the
+       cell_delay_multiplier of cell ffopd was modified to 3.0.
+
+       @genus:root: n> report timing -user_derate
+
+       Warning : Possible timing problems have been detected in this design. [TIM-11]
+       : The design is 'top'.
+       ===================================================================================
+         ....
+       ===================================================================================
+          Pin          Type         Fanout Load Slew  User Mean User Sigma Delay Arrival
+                                           (fF) (ps)    Derate    Derate    (ps)   (ps)
+       -----------------------------------------------------------------------------------
+       (clock clk)   launch                                                           0 R
+       inst1/CK                                    0                                  0 R
+       inst1/Q       fflopd     (m)      1 20.4   16      3.000     3.000  +443     443 F
+       inst2/A                                                               +0     443
+       inst2/Y       inv1                1 25.4   17      1.000     1.000   +85     528 R
+       inst6/A                                                               +0     528
+       inst6/Y       buf1                1 20.4   16      1.000     1.000  +134     662 R
+       inst3/D       fflopd_ckn                           1.000     1.000    +0     662
+       inst3/CKN     setup                         0                       +100     762 F
+       - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+       (clock clk)   capture                                                         50 F
+       ------------------------------------------------------------------------------------
+       Cost Group   : 'clk' (path_group 'clk')
+       Timing slack :    -712ps (TIMING VIOLATION)
+       Start-point  : inst1/CK
+       End-point    : inst3/D
+
+       (m) : Attribute cell_delay_multiplier is modified for this library cell.
+
+        *  The  following  example  shows  the  timing report when you use the -lint option. In this example 5 possible
+       timing problems were found.
+
+       @genus:root: n> report timing -lint
+
+       ============================================================
+
+       ============================================================
+       -----------------------------------------------------------------------------
+       Sequential clock pins with multiple clock waveforms
+
+       The following sequential clock pins have multiple clock waveforms from a single
+       timing mode driving them.  ......
+
+       pin:test/sub/f0/CK
+       -----------------------------------------------------------------------------
+
+       -----------------------------------------------------------------------------
+
+       Inputs without external driver/transition
+
+       The following primary inputs have no external driver or input transition set.
+       As a result the transition on the ports will be assumed as zero. .....
+
+       port:test/in[0
+       port:test/in[1]
+       port:test/in[2]
+       -----------------------------------------------------------------------------
+
+       -----------------------------------------------------------------------------
+
+       Outputs without external load
+
+       The following primary outputs have no external load set. As a result the load
+       on the ports will be assumed as zero. .....
+
+       port:test/out
+       -----------------------------------------------------------------------------
+
+
+       Lint summary
+        Unconnected/logic driven clocks                                  0
+        Sequential data pins driven by a clock signal                    0
+        Sequential clock pins without clock waveform                     0
+        Sequential clock pins with multiple clock waveforms              1
+        Generated clocks without clock waveform                          0
+        Generated clocks with incompatible options                       0
+        Generated clocks with multi-master clock                         0
+        Paths constrained with different clocks                          0
+        Loop-breaking cells for combinational feedback                   0
+        Nets with multiple drivers                                       0
+        Timing exceptions with no effect                                 0
+        Suspicious multi_cycle exceptions                                0
+        Pins/ports with conflicting case constants                       0
+        Inputs without clocked external delays                           0
+        Outputs without clocked external delays                          0
+        Inputs without external driver/transition                        3
+        Outputs without external load                                    1
+        Exceptions with invalid timing start-/endpoints                  0
+
+                                                         Total:          5
+
+        * The following example reports the physical information (if the design has been placed):
+
+       @genus:root: n> report timing -physical
+
+       ============================================================
+         ....
+       ============================================================
+             Pin               Type     Fanout Load Slew Delay Arrival    Location
+                                               (fF) (ps)  (ps)   (ps)       (x,      y)
+       -----------------------------------------------------------------------------
+       (clock clock1)         launch                                 0 R
+       wr_addr_reg[0]/CK                               0             0 R
+       wr_addr_reg[0]/Q  (@)  SDFFRHQX1      2  6.0  118  +311     311 R  (107640, 51660)
+       g154/A                                        118    +0     311
+       g154/Y            (@)  CLKMX2X2       3 10.9  105  +206     517 R  (102580, 51660)
+       g146/B                                        105    +0     517
+       g146/CO           (@)  ADDHXL         1  4.6  167  +189     706 R  (101660, 59040)
+       g145/A                                        167    +0     706
+       - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+       (clock clock1)         capture                            10000 R
+       -----------------------------------------------------------------------------
+       Timing slack :    7997ps
+       Start-point  : wr_addr_reg[0]/CK
+       End-point    : wr_addr_reg[7]/D
+
+       (@) : Annotated capacitance.
+
+        * The following report shows the timing report with the -encounter option.
+
+       @genus:root: n> report timing -encounter
+
+       ============================================================
+         ....
+       ============================================================
+       Path 1: MET Setup Check with Pin ff2/CK
+       Endpoint:   ff2/D (v) checked with leading edge of 'CK'
+       Beginpoint: ff1/Q (^) triggered by leading edge of 'CK'
+       Other End Arrival Time          12000
+       - Setup                           304
+       - Uncertainty                    1000
+       = Required Time                 10696
+       - Arrival Time                   2373
+       = Slack Time                     8323
+           Clock Rise Edge                        0
+           + Clock Network Latency (Ideal)     2000
+           = Beginpoint Arrival Time           2000
+       --------------------------------------------------------------------------
+                Pin      Edge   Cell    Fanout Load Slew Delay  Arrival Required
+                                               (fF) (ps)  (ps) Time(ps) Time(ps)
+       --------------------------------------------------------------------------
+              ff1/CK     ^                             0           2000    10323
+              ff1/Q      ^     DFFHQX1       1  7.1  160  +310     2310    10633
+              b2/A       ^                                  +0     2310    10633
+              b2/Y       v     INVX1         1  5.7   88   +63     2373    10696
+              ff2/D  <<< v     DFFHQX1                      +0     2373    10696
+       --------------------------------------------------------------------------
+       Cost Group   : 'CK' (path_group 'CK')
+
+        * The following example reports a specific path in the sub-bin 1ns_slack_2ns in parent bin worst1000_c2.
+
+       @genus:root: n> report timing -timing_path worst1000_c2c/1ns_slack_2ns/p_27
+
+        * The following example illustrates how to report and analyze a parent bin using  linked  physical  and  timing
+       viewers.
+
+       @genus:root: n> report timing -timing_bin worst1000_c2c -num_paths 100 -gui_phys
+
+       Parent  bin  worst1000_c2c  will be raised in a timing viewer. A physical viewer will also be raised and will be
+       linked to the timing_gui.
+
+        * The following command reports the path contained in sub bin 1ns_slack_2ns of parent bin worst1000_2c.
+
+       @genus:root: n> report timing -timing_path worst1000_c2c/1ns_slack_2ns/p_27
+
+        * The following command shows how the same timing view can be linked to a specific physical gui.
+
+       @genus:root: n> report timing -timing_path worst1000_c2c/1ns_slack_2ns/p_27 'gui 'id 2
+
+Related Information
+       Affected by these commands:
+              set_path_specification
+
+              syn_generic
+
+              syn_map
+
+              syn_opt
+
+       Affected by this attribute:
+              cell_delay_multiplier
+
+
+
+
+                                                Thu Jun 23 14:03:51 2022                               report_timing(1)

@@ -1,0 +1,271 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+check_design(1)                                 General Commands Manual                                 check_design(1)
+
+
+
+Name
+       check_design - provide information on undriven and multi-driven ports and pins, unloaded sequential elements and
+       ports, unresolved references, constants connected ports and pins, any assign statements and preserved  instances
+       in the given design.
+
+
+Syntax
+       check_design  [-lib_lef_consistency]  [-undriven  [-threshold_fanout  integer]]  [-multiple_driver]  [-unloaded]
+       [-unloaded_comb] [-unresolved]  [-assigns]  [-combo_loop]  [-constant  [-threshold_fanout]  [-through_tie_cell]]
+       [-preserved]    [-logical_only]    [-physical_only]   [-only_user_hierarchy]   [-vname]   [-report_scan_pins   |
+       -skip_scan_pins] [-skip_async_pins] [-long_module_name] [-status] [-feedthrough] [-all] [design] [file]
+
+
+Description
+       check_design provides information on undriven and multi-driven ports and pins, unloaded sequential elements  and
+       ports,  unresolved references, constants connected ports and pins, any assign statements and preserved instances
+       in the given design. In addition, the command can report any cells that are not in both .lib  and  the  physical
+       libraries (LEF files).
+
+       By  default,  if  you  do  not  specify  an  option,  the check_design command reports a summary table with this
+       information.
+
+Parameters
+       -all   Reports all information for the design with a summary at the end.
+
+       -assigns
+              Reports assign statements in the design.
+
+       -combo_loop
+              Returns 1 if a combinational cycle is detected.
+
+       -constant
+              Reports ports and pins in the design that are connected to a constant.
+
+       design Specifies the name of the design to write the report.
+
+              This option is required when multiple designs are loaded.
+
+       -feedthrough
+              Reports feedthrough modules in the design.
+
+       file   Specifies the name of the file to write the report.
+
+       -lib_lef_consistency
+              Reports the cells that are present in .lib but not in the LEF file(s) and vice versa.
+
+       -logical_only
+              Reports all instances of logical-only libcells, that is, library cells that are only available in a  .lib
+              library.
+
+       -long_module_name
+              Reports modules whose name exceeds 1.5K.
+
+       -multiple_driver
+              Reports ports and pins in the design that are multi-driven.
+
+       -only_user_hierarchy
+              Skips  the  tool  generated internal hierarchies (such as Mux and Adders) when performing checks and only
+              reports checks on user-created hierarchies.
+
+       -physical_only
+              Reports all instances of physical-only libcells, that is, library cells that are only available in a  LEF
+              library.
+
+       -preserved
+              Reports  all  hierarchical  and  leaf  instances in the design for which the preserve attribute is set to
+              true.
+
+       -report_scan_pins
+              Includes the scan (DFT-related) pins in the checks and reports.
+
+       -skip_async_pins
+              Excludes the asynchronous pins of flops and latches when reporting on undriven or unloaded pins.
+
+       -skip_scan_pins
+              Excludes the scan (DFT-related) pins from the checks and reports.
+
+              By default, the scan pins are included in all checks and reports.
+
+       -status
+              Returns 1 if any instances were reported, otherwise returns 0.
+
+       -threshold_fanout
+              Filters undriven or constant pins and ports with a fanout below the specified threshold.
+
+              This option must be specified with the -constant option.
+
+       -through_tie_cell
+              Reports pins and ports connected to a constant through tie high/low cells.
+
+              This option must be specified with the -constant option.
+
+       -undriven
+              Reports pins and ports in the design that are undriven.
+
+       -unloaded
+              Reports ports and sequential elements in the design that are unloaded.
+
+       -unloaded_comb
+              Reports the combinational elements in the design that are unloaded.
+
+       -unresolved
+              Reports unresolved references and empty modules in the design.
+
+       -vname Uses the Verilog names instead of Genus design hieraarchy path names in the report.
+
+
+
+Examples
+       * The following example shows a sample report given when the command is executed without any options.
+
+         <n>> check_design
+
+         Checking the design
+
+                         Check Design Report
+                        ---------------------
+                              Summary
+                             ---------
+
+                        Name                            Total
+         ------------------------------------------------------
+         Unresolved References                            0
+         Empty Modules                                    0
+         Unloaded Port(s)                                 0
+         Unloaded Sequential Pin(s)                       0
+         Assigns                                          0
+         Undriven Port(s)                                 0
+         Undriven Leaf Pin(s)                             0
+         Undriven hierarchical Pin(s)                     1
+         Multidriven Port(s)                              0
+         Multidriven Leaf Pin(s)                          0
+         Multidriven hierarchical Pin(s)                  0
+         Multidriven unloaded net(s)                      0
+         Constant Port(s)                                 0
+         Constant Leaf Pin(s)                             0
+         Constant hierarchical Pin(s)                     0
+         Preserved leaf instance(s)                       5
+         Preserved hierarchical instance(s)               1
+         Libcells with no LEF cell                      601
+         Physical (LEF) cells with no libcell           846
+
+
+           Done Checking the design
+
+
+
+       * The following example reports the preserved instances in your design.
+
+         <n>> check_design -preserved
+
+         Checking the design
+
+                         Check Design Report
+                        ---------------------
+             Preserved instance(s)
+             ----------------------
+         design 'test1' has the following preserved combinational instance(s)
+         inst:test1/and1
+         inst:test1/and2
+         inst:test1/and3
+         inst:test1/U1/and4
+         Total number of preserved combinational instance in design 'test1' : 4
+         design 'test1' has the following preserved sequential instance(s)
+         inst:test1/dff1
+         Total number of preserved sequential instance in design 'test1' : 1
+         design 'test1' has the following preserved hierarchical instance(s)
+         inst:test1/U1
+         Total number of preserved hierarchical instance in design 'test1' : 1
+
+
+           Done Checking the design
+
+
+       * The following command reports the cells which are only in .lib or in the physical library (LEF files).
+
+         <n>> check_design -lib_lef_consistency
+
+         Checking the design
+
+                         Check Design Report
+                        ---------------------
+         Libcells with no corresponding LEF
+         ----------------------------------
+         lib_cell:mylib.slow/ACCSHCINX2
+         lib_cell:mylib.slow/p_SMDFFHQX8
+
+         Total number of cell(s) with only library (.lib) info : 601
+
+         Libcells with no corresponding libcell
+         ----------------------------------
+         lib_cell:physical_cells/AN2D0
+         lib_cell:physical_cells/XOR4D4
+
+         Total number of cell(s) with only physical (LEF) info : 846
+
+           Done Checking the design
+
+
+       * The following command reports all undriven pins including the DFT-related  pins  (highlighted  in  the  report
+         below).
+
+         <n>> check_design -undriven
+
+         Checking the design
+
+                         Check Design Report
+                        ---------------------
+         Undriven Port(s)/Pin(s)
+         -----------------------
+         No undriven combinational pin in design 'test1'
+
+         The following sequential pin(s) in design 'test1' are undriven
+         pin:test1/dff1/SE
+         pin:test1/dff1/SI
+         Total number of sequential undriven pins in design 'test1' : 2
+
+         The following hierarchical pin(s) in design 'test1' are undriven
+         hpin:test1/U1/A      (fanout : 0)
+         Total number of hierarchical undriven pins in design 'test1' : 1
+
+         No undriven port in 'test1'
+
+           Done Checking the design
+
+       * The following command reports all undriven pins excluding the DFT-related pins.
+
+         <n>> check_design -undriven -skip_scan_pins
+
+         Checking the design
+
+                         Check Design Report
+                        ---------------------
+         Undriven Port(s)/Pin(s)
+         -----------------------
+         No undriven combinational pin in 'test1'
+
+         No undriven sequential pin in 'test1'
+
+         The following hierarchical pin(s) in design 'test1' are undriven
+         hpin:test1/U1/A      (fanout : 0)
+         Total number of hierarchical undriven pins in design 'test1' : 1
+
+         No undriven port in 'test1'
+
+           Done Checking the design
+
+
+       * The following command reports physical-only instances.
+
+         <n>> check_design -phys
+
+         Checking the design
+
+                         Check Design Report
+                        ---------------------
+         Physical only instance(s)
+         -------------------------
+         design 'rct' has the following physical only instance(s)
+         inst:rct/ram_bank0
+         inst:rct/ram_bank1
+         inst:rct/ram_sort
+
+           Done Checking the design
+
+                                                Thu Jun 23 14:03:51 2022                                check_design(1)

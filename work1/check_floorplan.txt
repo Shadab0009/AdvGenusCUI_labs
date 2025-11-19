@@ -1,0 +1,73 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+check_floorplan(1)                              General Commands Manual                              check_floorplan(1)
+
+
+
+Name
+       check_floorplan
+
+Syntax
+       check_floorplan  [-design <design>] [-macros | -ports | -utilization] [-detailed] [-max_per_violation <integer>]
+       [-status [-skip_ports]] [-report_utilization] [-suppress_utilization] [-spatial] [-error]
+
+Description
+       Checks for the validity of the floorplan.
+
+       You can use this command in a script to ensure that there is some valid physical  information  available  before
+       you continue with the next steps in the flow. Run this command after reading the floorplan and before performing
+       physical synthesis.
+
+Parameters
+       -design <design>
+              Specifies the name of the design for which to do the checking.
+
+       -detailed
+              Reports a detailed violation report.
+
+       -macros | -ports | -utilization
+              Limits the checking of the design to one of the following:
+
+               *   macro placement'unplaced macros will be flagged.
+
+               *   port placement'-unplaced ports will be flagged.
+
+               *   unusual utilization
+
+       -max_per_violation <integer>
+              Specifies the number of objects to print per violation. It should be used along with -detailed option.
+
+              Default: 10
+
+       -report_utilization
+              Reports details about the areas with unusual utilization.
+
+       -skip_ports
+              Skips the port information when you request the status information.
+
+       -status
+              Specifies to return the status (0 or 1) of the command. 1 represents OK.
+
+              The command returns 0 in the following circumstances:
+               * no DEF file was read
+               * unplaced macros are present
+               * unplaced ports are present
+
+              If this option is omitted, the command generates a report listing the unplaced macros and ports.
+
+
+       -suppress_utilization
+              Suppresses utilization checks.
+
+              Useful when running check_floorplan on an elaborated design.
+
+
+       -spatial
+              Specifies to perform Innovus floorplan and library checks.
+
+
+       -error Specifies to return 0 if the checks have errors.  It should be used along with -spatial option.
+
+
+
+
+                                                Thu Jun 23 14:03:51 2022                             check_floorplan(1)

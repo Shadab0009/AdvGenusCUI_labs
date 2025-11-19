@@ -1,0 +1,207 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+read_def(1)                                     General Commands Manual                                     read_def(1)
+
+
+
+Name
+       read_def - load the specified DEF file
+
+Syntax
+       read_def  [-design  design] [-create_ports] [-add_power_switch] [-no_nets] [-no_specialnets] [-no_physical_pins]
+       [-no_vias]             [-keep_filler_cells]             [-keep_welltap_cells]              [-keep_all_instances]
+       [-keep_all_physical_cells][-keep_routed_nets]  [-hierarchical]  [-no_force_fixed] [-convert_sites {old_site_name
+       new_site_name}] [-incremental] [-ignore_errors] [-fuzzy_match] def_file
+
+Description
+       read_def loads the specified DEF file.
+
+       Genus will perform a consistency check between the DEF and the Verilog netlist and issue  relevant  messages  if
+       necessary.  The  DEF file must define the die size. A warning message will be issued for any components that lie
+       outside the die area. For better synthesis results, you should also have the pin and macro  locations  specified
+       in the DEF, although it is not required.
+
+       Genus supports DEF 5.3 and above.
+
+       Important: The information extracted from the DEF file depends on the license you use to start the tool. In most
+       cases, the read_def command will only extract the floorplan information (fixed macros, blockages, pins, regions,
+       and so on). Detailed placement information (in particular, placed components) can only be extracted if you start
+       the tool with a physical license.
+
+Parameters
+       -add_power_switch
+              Inserts power switch cells in the netlist if they are present in the DEF file.
+
+              These components will be added to the existing netlist and will be connected.
+
+       -convert_sites {old_site_name new_site_name}
+              Converts the row site name specified in the DEF file to the specified new row site name.
+
+       -create_ports
+              Specifies to create an unconnected top-level netlist port for each pin in the  DEF  file  that  does  not
+              exist in the netlist and that is either of type clock, reset, scan, or signal.
+
+       def_file
+              Specifies the DEF file to read.
+
+       -design design
+              Specifies the design to which to annotate the DEF information.
+
+       -fuzzy_match
+              Enables fuzzy name matching.
+
+
+       -hierarchical
+              Specifies that the DEF file is hierarchical.
+
+       -ignore_errors
+              Ignores any inconsistency errors between the LEF and DEF.
+
+       -incremental
+              Specifies  that  the  DEF  file  has  incremental  information.  Therefore only updates of the blockages,
+              components, groups, pins, and regions are needed.
+
+              If a pin or component did not have physical  data  in  the  original  DEF  file,  physical  data  in  the
+              incremental DEF are used.
+
+              If  a pin or component has physical data from the original DEF file, the physical data in the incremental
+              DEF file will overwrite the original data.
+
+       -keep_filler_cells
+              Specifies to keep the physical-only filler cells. Filler or spacer cells are standard cells  to  fill  in
+              space between regular core cells.
+
+       -keep_all_instances
+              Stores  all  cells  instantiated  in  the  DEF  COMPONENTS section but not instantiated in the netlist as
+              physical-only cells (pcells).
+
+       -keep_all_physical_cells
+              Specifies to keep cells with lib_cell attribute keep_as_physical set to true.
+
+       -keep_routed_nets
+              Keeps routed nets in addition to fixed and cover nets.
+
+       -keep_welltap_cells
+              Specifies to keep the physical-only welltap cells. Welltap cells are standard cells that connect N and  P
+              diffusion wells to the correct power and ground wire.
+
+       -no_force_fixed
+              Prevents  that  components  have  their placement_status set to fixed in hierarchical mode (that is, when
+              reading in a hierarchical DEF file).
+
+       -no_nets
+              Specifies to skip the NETS section in the DEF file.
+
+       -no_physical_pins
+              Specifies not to create a physical pin for a missing pin in the DEF file.
+
+       -no_special_nets
+              Specifies to skip the SPECIALNETS section in the DEF file.
+
+       -no_vias
+              Specifies to skip the VIAS section in the DEF file.
+
+
+Examples
+       * The following example loads the point.def DEF file:
+
+       genus:/> read_def point.def
+       Reading and processing DEF file 'point.def'...
+       Parsing DEF file...
+
+       Warning : Metal fill present. [PHYS-178]
+               : Metal fill on layer 'METAL1'.
+       Warning : Metal fill present. [PHYS-178]
+               : Metal fill on layer 'METAL2'....
+       Warning : Component not present in the netlist. [PHYS-171]
+               : The component 'U1/foo1' does not exist.
+       Warning : Component not present in the netlist. [PHYS-171]
+               : The component 'U1/foo4' does not exist....
+       Info    : COVER component present. [PHYS-182]
+               : The instance 'ram_bank1' is COVER.
+       Info    : COVER component present. [PHYS-182]
+               : The instance 'U1/g20' is COVER.
+       Info    : COVER component present. [PHYS-182]
+               : The instance 'U1/g21' is COVER.
+       Warning : Library cell not defined in the physical library. [PHYS-214]
+               : Library cell 'FILL1MTR' specified for instance 'FILLER1' is
+       not defined in a LEF file.
+       Warning : Physical cell not created due to missing macro. [PHYS-211]
+               : Macro 'FILL1MTR' for physical cell 'FILLER1' not found.
+       Warning : Specified library cell not defined in the physical library.
+       [PHYS-214]
+               : Library cell 'FILL1MTR' specified for instance 'FILLER2' is
+       not defined in a LEF file.
+       Warning : Physical cell not created due to missing macro. [PHYS-211]
+               : Macro 'FILL1MTR' for physical cell 'FILLER2' not found.
+       Done parsing DEF file.
+       Processing DEF file...
+       Warning : Overlapping guide detected. [PHYS-187]
+               : Guide 'region_6' (DEF name: 'region_6') overlaps fence 'region_2' (DEF name: 'REGION_TWO').
+       Warning : Overlapping guide detected. [PHYS-187]
+               : Guide 'region_8' (DEF name: 'region_8') overlaps region 'region_1' (DEF name: 'REGION_ONE').
+       Installing blockage router...
+         Summary report for DEF file 'point.def'
+
+           Components
+           ----------
+               Cover:   3
+               Fixed:  10
+            Physical:   2
+                Bump:   0
+              Placed: 591
+            Unplaced:   2
+               TOTAL: 608 (3 are class macro)
+
+         There are 2 components that do not exist in the netlist.
+
+                 Pins
+                 ----
+               Cover: 0
+               Fixed: 0
+            Physical: 0
+              Placed: 0
+            Unplaced: 0
+               TOTAL: 0
+
+                 Nets
+                 ----
+                Read: 0 (cover: 0, fixed: 0)
+             Skipped: 0
+               TOTAL: 0
+
+          SpecialNets
+          -----------
+                Read: 0
+             Skipped: 0
+               TOTAL: 0
+
+              Fences: 2
+              Guides: 5
+             Regions: 1
+       Done processing DEF file.
+
+         ========================
+         Physical Message Summary
+         ========================
+
+          2 / 2  W  PHYS-171  Component not present in netlist.
+          2 / 2  W  PHYS-178  Metal fill present.
+         13 / 0  I  PHYS-181  Full preserve set on instance.
+          3 / 3  I  PHYS-182  Cover component present.
+          2 / 2  W  PHYS-187  Overlapping guide detected.
+          2 / 2  W  PHYS-211  Physical cell not created due to missing macro.
+          2 / 2  W  PHYS-214  Library cell not defined in physical library.
+
+       Done reading and processing DEF file (time: 0s).
+
+Related Information
+       Related attributes
+
+       phys_ignore_special_nets
+
+       script_search_path
+
+
+
+
+                                                Thu Jun 23 14:03:51 2022                                    read_def(1)

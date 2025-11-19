@@ -1,0 +1,51 @@
+
+
+Working Directory = /home/shadab/shadab/AdvGenusCUI_labs/MMMC/work
+QoS Summary for dtmf_recvr_core
+================================================================================
+Metric                          generic         map            
+================================================================================
+Slack (ps):                     2,437             342
+  R2R (ps):                     2,437             342
+  I2R (ps):                     7,406           7,190
+  R2O (ps):                     7,242           7,151
+  I2O (ps):                  no_value        no_value
+  CG  (ps):                  no_value           7,681
+TNS (ps):                           0               0
+  R2R (ps):                         0               0
+  I2R (ps):                         0               0
+  R2O (ps):                         0               0
+  I2O (ps):                  no_value        no_value
+  CG  (ps):                  no_value               0
+Failing Paths:                      0               0
+Cell Area:                    230,196         242,680
+Total Cell Area:              230,196         242,680
+Leaf Instances:                 4,540           4,754
+Total Instances:                4,540           4,754
+Utilization (%):                 6.09            7.26
+Tot. Net Length (um):        no_value        no_value
+Avg. Net Length (um):        no_value        no_value
+Route Overflow H (%):            0.01            0.01
+Route Overflow V (%):            0.01            0.01
+MBCI(%) (bits/gate) :            0.00            0.00
+Norm Cong Hotspot Area:
+  Max Cong:                  no_value        no_value
+  Tot Cong:                  no_value        no_value
+================================================================================
+CPU  Runtime (h:m:s):        00:31:42        00:31:10
+Real Runtime (h:m:s):        00:31:42        00:30:48
+CPU  Elapsed (h:m:s):        00:31:46        00:32:56
+Real Elapsed (h:m:s):        00:31:44        00:32:32
+Memory (MB):                  1821.74         1808.66
+================================================================================
+================================================================================
+Flow Settings:
+================================================================================
+Total Runtime (h:m:s): 00:35:21
+Total Memory (MB):     1848.00
+Executable Version:    21.14-s082_1
+================================================================================
+Total Cell Area =  Cell Area + Physical Cell Area
+Total Instances =  Leaf Instances + Physical Instances
+
+

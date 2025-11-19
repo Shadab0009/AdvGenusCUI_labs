@@ -1,0 +1,31 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+invs_save_db(2)                                   System Calls Manual                                   invs_save_db(2)
+
+
+
+Name
+       invs_save_db
+
+
+Object Name
+       root attributes
+
+
+Syntax
+       invs_save_db {false| true}
+
+
+Description
+       Default: false
+
+       Read-write  root  attribute.  Enables  saving of the Innovus database during the Genus physical flows.  Not used
+       with Common DB based flows.
+
+Related Information
+       Affects this command:
+              syn_opt -spatial
+
+
+
+
+                                                Thu Jun 23 14:03:57 2022                                invs_save_db(2)

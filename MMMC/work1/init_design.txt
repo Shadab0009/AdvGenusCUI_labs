@@ -1,0 +1,100 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+init_design(1)                                  General Commands Manual                                  init_design(1)
+
+
+
+Name
+       init_design - initialize the database and ensure that the tool is ready for full execution
+
+Syntax
+       init_design [-top design]
+
+Description
+       init_design initializes the database and ensures that the tool is ready for full execution.
+
+       You must use the following commands in the order shown below before calling init_design.
+
+       *  set_db  to set various init root attributes as desired. Normally init_power_nets and init_ground_nets are set
+       here. You can see the current values with: get_db init*
+
+       * read_mmmc to read  timing data from an MMMC file.  This step does error  checking  and  creates  MMMC  objects
+       (analysis_views,  delay_corners,   etc.).  It   reads  in any timing libraries required by the set_analysis_view
+       command inside the MMMC file, but it defers reading SDC and other files until they are needed later.
+
+       * read_physical to read in physical technology and library data from LEF or OpenAccess.
+
+       * read_netlist to read in the netlist from Verilog or OpenAccess. The design and netlist objects are created  at
+       this time.
+
+       *  read_power_intent to read in CPF or IEEE 1801 files. The files are read in and various error checks are done,
+       but no power_domain objects are created until init_design is called.
+
+       During init_design, the tool steps  through  the  defined  MMMC  objects,  the  design  object,  and  the  power
+       requirements  and  builds the full representation of the design. After initialization is complete, the design is
+       in a consistent state and is ready for manipulation (floorplanning, synthesis, and so on) or timing.
+
+       The init_design command corresponds to the Init step in the Initialization flow. In this step, the full database
+       is  prepared  for  execution.  The  constraints  are  loaded into the correct mode, the power data is loaded and
+       applied to the appropriate instances, and the operating conditions are applied to the power  domains.  Extensive
+       error  checking  is  performed,  including checking of objects, and checking for completeness of data. After the
+       Init step is complete, the databaseis completely consistent and ready for execution.
+
+       The init_design command executes the following steps:
+
+       1. Power Domain Creation
+
+       First, the power domains are populated by the design data. The design instances  associated  with  a  particular
+       domain  are  defined  in  the Common Power Format (CPF) or 1801 file. This instance data is used to populate the
+       power domain attributes. At the end of this step, the different power domains are resolved, and  every  instance
+       in the system is associated with its power domain.
+
+       2. Power Domain Binding to Domain Corners
+
+       After  the  power  domains  are  fully  resolved,  they  can  be  bound  to  the  library  sets  in  the various
+       create_domain_corner commands. In this step, the active domain corners are processed with each instance  getting
+       assigned to the appropriate library set.
+
+       3. Power Domain Object Processing
+
+       After  the power domains are associated with library sets, the power domain objects (state retention, iso cells,
+       and level shifters) can be processed. The power object rules are processed against the defined library sets  for
+       each domain to identify the power cells to be used.
+
+       4. Loading of Libraries
+
+       The  library files (.lib) are loaded for each active analysis view. The library of the default analysis view are
+       loaded with read_mmmc.
+
+       5. Timing Constraint Loading
+
+       The timing constraints (.sdc files) are loaded for all active analysis views defined with the  set_analysis_view
+       command.  The  SDC  files  correspond  to  the  constraint  modes of the active analysis views. The SDC files of
+       inactive analysis views are also loaded, to keep the timing constraints in sync  with  the  design  when  it  is
+       synthesized.  This  enables  the SDC files of inactive analysis views to be saved during write_mmmc in sync with
+       the design changes.In addition, the RC corner defined by the required domain_corner is processed and loaded.  In
+       both cases, syntax and error checking is performed.
+
+       After  a  design  has been initialized with init_design, the design is ready for execution and you can enter new
+       MMMC commands (e.g. create_analysis_view,  create_delay_corner,  etc.)  at  the  command  line.  These  commands
+       populate  the mmmc database objects, and perform error checking to report missing data. No data load takes place
+       during  command  entry. Instead, the  loading of new libraries, constraints, and so  on,  is  deferred  until  a
+       set_analysis_view command that requires the new data is given.
+
+       Note: Reading new design data (netlist) and new physical data (LEF/OA) incremental updates is not allowed. After
+       the first init_design is completed, these steps are  effectively  disabled.  If  you  issue  a  read_netlist  or
+       read_physical command after the first init_design, the  tool  returns an error.
+
+Parameters
+       -top design
+              Specifies the name of the design.
+
+Related Information
+       Related commands
+
+       read_mmmc
+
+       read_netlist
+
+       read_physical
+
+                                                Thu Jun 23 14:03:51 2022                                 init_design(1)

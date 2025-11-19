@@ -1,0 +1,25 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+analysis_views(2)                                 System Calls Manual                                 analysis_views(2)
+
+
+
+Name
+       analysis_views
+
+
+Object Name
+       design attributes
+
+
+Syntax
+       analysis_views <list_of_analysis_views>
+
+
+Description
+       Read-only  design  attribute.  Returns  a  list  of  analysis  views (objects) in the design. This is a computed
+       attribute. Computed attributes are potentially very time consuming to process and not listed by the vls  command
+       by default.
+
+
+
+                                                Thu Jun 23 14:03:57 2022                              analysis_views(2)

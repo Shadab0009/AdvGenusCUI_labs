@@ -1,0 +1,157 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+elaborate(1)                                    General Commands Manual                                    elaborate(1)
+
+
+
+Name
+       elaborate  -  create  a  design  hierarchy  consisting  of a top-level design and its referenced subdesigns from
+       Verilog/SystemVerilog modules or VHDL entity/architectures
+
+
+Syntax
+       elaborate [-parameters string] [-lib_path path]+ [-lib_extension extension]+ [module+]
+
+
+Description
+       elaborate creates a design hierarchy consisting of  a  top-level  design  and  its  referenced  subdesigns  from
+       Verilog/SystemVerilog  modules  or  VHDL  entity/architectures.  If  the  top-level  design is not specified, it
+       elaborates all the modules not instantiated by any other module as toplevel and elaborates them all  along  with
+       their subdesigns.
+
+       The  command  transforms  each  module/architecture  to  be  represented as a design in the form of a structural
+       netlist. It also performs semantic checking, sequential register (flops/latches) inferencing, and high-level HDL
+       optimizations.  Instances  of  undefined  modules/entities  are  marked  as  unresolved  and  the  corresponding
+       modules/entities reported as blackboxes.  You can  set the attribute hdl_error_on_latch to true,  to  error  out
+       for  latches  inferred  during  elaborate  and set the attribute hdl_error_on_blackbox to true, to error out for
+       blackboxes during elaborate
+
+       The command returns the directory path to the top-level design(s) that it creates.
+
+       Note: Before elaborating a design, load your library using the library attribute and load your design using  the
+       read_hdl command into the Genus shell.
+
+
+Parameters
+       -parameters string
+              Changes  the values of Verilog parameters or VHDL generics that are used within the top level code to the
+              specified values.
+
+              VHDL generics can be specified in the following forms: integer: 3, -10 Verilog bit string:  1'b1,  8'hff,
+              9'so777 boolean: true, false, 1'b1, 1'b0, 1, 0 string literal: {"hello, world"}
+
+              Specify  the  new  values  in the same sequence as the parameter definitions appear in the code to ensure
+              proper substitution during elaboration.
+
+              Genus supports pure and sized integer specifications, and specifications of parameters for submodules and
+              interfaces.
+
+              The  following example shows a sized integer specification. In this case, 6 is the size (number of bits),
+              d the format (decimal), and 43 the value.
+
+              elaborate -parameters {6'd43}
+
+              You can specify a parameter positionally, as an integer in the parameter list, or  by  name,  as  a  two-
+              element Tcl list. The first element is the name and the second element is the value. For example, you can
+              do either:
+
+              elaborate -parameters {5 10}
+
+              elaborate -parameters {{width 5} {depth 10}}
+
+              The following example shows the specification of parameters for submodules or interface instances:
+
+              elaborate -parameters {{b2.m 0} {b1.w 7'd111}}
+
+              Note: This option does not support complex parameters like unpacked arrays and structures.
+
+
+       -lib_extension extension
+              Specifies the extension of the Verilog library files.
+
+              User-specified extensions overwrite the default extensions.
+
+              Default: .v and .V
+
+
+       -lib_path path
+              Specifies the search path to be used to look for unresolved Verilog module instances.
+
+              You can specify a relative path with respect to the working directory (.) or an absolute path.
+
+              ~ is currently not supported.
+
+
+       module+
+              Specifies one or multiple names of either top-level modules or VHDL configurations to elaborate.
+
+              If you specify the configuration name of a module instead of the  module  name,  elaboration  will  occur
+              according to the specified configuration.
+
+              If you omit "module", all top-level modules or configuration are elaborated.
+
+              When  reading  in a structural file using the "read_hdl -netlist" command, use this option to specify the
+              top module name.
+
+
+Examples
+       * In the following example, the top-level code contains the following parameters in this order:
+
+       parameter data_width1 =  8  ;
+       parameter data_width2 = 12  ;
+       parameter averg_period = 4 ;
+
+       The following command changes data_width1 to 14, data_width2 to 12, and averg_period to 8 during elaboration:
+
+       elaborate -parameters {14 12 8} TOP
+
+       * The following example reads in file top.v which has an instance of module sub, but file top.v does not contain
+       a description of module sub.
+
+       set_db hdl_search_path { ../src ../incl }
+
+       elaborate -lib_path ../mylibs -lib_path /home/verilog/libs -lib_extension ".h"
+       -lib_extension ".v" top.v
+
+       The latter command is equivalent to
+
+       elaborate -lib_path { ../mylibs /home/verilog/libs } -lib_extension { ".h" ".v" } top.v
+
+       First,  elaborate  looks  for the top.v file in the directories specified through the hdl_search_path attribute.
+       After top.v is parsed, elaborate looks for undefined modules (such as sub) in the directories specified  through
+       the  -lib_path  option.  First, the tool looks for a file that corresponds to the name of the module appended by
+       the first specified file extension (sub.h). Next, it looks for a file that corresponds to the name of the module
+       appended by the next specified file extension (sub.v), and so on.
+
+       * Consider the following VHDL example:
+
+       entity abc is
+            generic (str : string := "hello";
+                       x : bit_vector := "1111";
+                       w : integer := 5;
+                       bool : boolean := true);
+       end abc;
+
+       The following command changes x to "1010", str to "hello world", w to 5 and bool to false:
+
+       elaborate -parameters { {x "1010"} {str {"hello world"}} {w 5}  {bool false} } abc
+
+       * The following command specifies the name of the VHDL configuration to elaborate.
+
+       elaborate $config_name
+
+
+Related Information
+       Related commands
+
+       read_hdl
+
+
+       Related attributes
+
+       library
+
+
+
+
+
+                                                Thu Jun 23 14:03:51 2022                                   elaborate(1)

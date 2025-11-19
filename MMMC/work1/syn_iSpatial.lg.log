@@ -1,0 +1,150 @@
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2022 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+[13:54:13.438665] Configured Lic search path (21.01-s002): 5280@192.100.9.133
+
+Version: 21.14-s082_1, built Thu Jun 23 02:02:08 PDT 2022
+Options: -log syn_iSpatial.lg 
+Date:    Fri Nov 14 13:54:13 2025
+Host:    ra01 (x86_64 w/Linux 3.10.0-1160.119.1.el7.x86_64) (6cores*12cpus*1physical cpu*Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz 12288KB) (7833280KB)
+PID:     27483
+OS:      CentOS Linux release 7.9.2009 (Core)
+
+
+[13:54:14.068803] Periodic Lic check successful
+[13:54:14.068811] Feature usage summary:
+[13:54:14.068811] Genus_Synthesis
+Checking out license: Genus_Synthesis
+
+
+***********************************************************************************************************
+***********************************************************************************************************
+
+
+
+Loading tool scripts...
+Finished loading tool scripts (19 seconds elapsed).
+
+WARNING: This version of the tool is 1239 days old.
+@genus:root: 1> gvim ../SCRIPTS/setup.iSpatial.tcl
+@genus:root: 2> gui_show
+@genus:root: 3> source ../SCRIPTS/setup.iSpatial.tcl
+Sourcing '../SCRIPTS/setup.iSpatial.tcl' (Fri Nov 14 13:56:43 IST 2025)...
+#@ Begin verbose source ../SCRIPTS/setup.iSpatial.tcl
+@file(setup.iSpatial.tcl) 4:     if {[file exists /proc/cpuinfo]} {
+      sh grep "model name" /proc/cpuinfo
+      sh grep "cpu MHz"    /proc/cpuinfo
+    }
+model name	: Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz
+model name	: Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz
+model name	: Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz
+model name	: Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz
+model name	: Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz
+model name	: Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz
+model name	: Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz
+model name	: Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz
+model name	: Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz
+model name	: Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz
+model name	: Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz
+model name	: Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz
+cpu MHz		: 3505.346
+cpu MHz		: 2547.589
+cpu MHz		: 3999.005
+cpu MHz		: 3315.246
+cpu MHz		: 3999.890
+cpu MHz		: 2823.358
+cpu MHz		: 3943.072
+cpu MHz		: 3999.005
+cpu MHz		: 4000.067
+cpu MHz		: 2835.217
+cpu MHz		: 2178.186
+cpu MHz		: 4000.067
+@file(setup.iSpatial.tcl) 8:     puts "Hostname : [info hostname]"
+Hostname : localhost
+@file(setup.iSpatial.tcl) 15:     set DESIGN dtmf_recvr_core        ;# Top design name
+@file(setup.iSpatial.tcl) 16:     set GEN_EFF medium                ;# Effort level during optimization in syn_generic -physical (or called generic) stage, values are (high, medium, or low)
+@file(setup.iSpatial.tcl) 17:     set MAP_EFF high                  ;# Effort level during optimization in syn_map -physical (or called mapping) stage, values are (high, medium, or low)
+@file(setup.iSpatial.tcl) 20:     set_db init_lib_search_path { ../LIB/gsclib045_v3.5/timing ../LIB/gsclib045_v3.5/lef ../LIB/macro_libs ../LEF/gsclib045_v3.5/lef ../LEF/macro_lefs}  ;# Path will be used for finding libs and lefs
+  Setting attribute of root '/': 'init_lib_search_path' =  ../LIB/gsclib045_v3.5/timing ../LIB/gsclib045_v3.5/lef ../LIB/macro_libs ../LEF/gsclib045_v3.5/lef ../LEF/macro_lefs
+@file(setup.iSpatial.tcl) 21:     set_db init_hdl_search_path { ../RTL }  ;# Search path for hdl files
+  Setting attribute of root '/': 'init_hdl_search_path' =  ../RTL 
+@file(setup.iSpatial.tcl) 22:     set_db script_search_path { . }         ;# Path specyfying the location of scripts
+  Setting attribute of root '/': 'script_search_path' =  . 
+@file(setup.iSpatial.tcl) 25:     set_db syn_generic_effort $GEN_EFF 
+  Setting attribute of root '/': 'syn_generic_effort' = medium
+@file(setup.iSpatial.tcl) 26:     set_db syn_map_effort $MAP_EFF 
+  Setting attribute of root '/': 'syn_map_effort' = high
+@file(setup.iSpatial.tcl) 28:     set _OUTPUTS_PATH iSpatial_outputs ;# Setting directory name for output
+@file(setup.iSpatial.tcl) 29:     set _REPORTS_PATH iSpatial_reports ;# Setting directory name for reports
+@file(setup.iSpatial.tcl) 30:     set _LOG_PATH     iSpatial_logs    ;# Setting directory name for logs
+@file(setup.iSpatial.tcl) 33:     if {![file exists ${_LOG_PATH}]} {
+      file mkdir ${_LOG_PATH}
+      puts "Creating directory ${_LOG_PATH}"
+    }
+Creating directory iSpatial_logs
+@file(setup.iSpatial.tcl) 38:     if {![file exists ${_OUTPUTS_PATH}]} {
+      file mkdir ${_OUTPUTS_PATH}
+      puts "Creating directory ${_OUTPUTS_PATH}"
+    }
+Creating directory iSpatial_outputs
+@file(setup.iSpatial.tcl) 43:     if {![file exists ${_REPORTS_PATH}]} {
+      file mkdir ${_REPORTS_PATH}
+      puts "Creating directory ${_REPORTS_PATH}"
+    }
+Creating directory iSpatial_reports
+@file(setup.iSpatial.tcl) 48:     regexp \[0-9\]+(\.\[0-9\]+) [get_db program_version ] exe_ver exe_sub_ver
+@file(setup.iSpatial.tcl) 49:     puts "Executable Version: $exe_ver"
+Executable Version: 21.14
+@file(setup.iSpatial.tcl) 51:     set_db information_level 9        ;# Controls the amount of information Genus produces when executing commands, Specify an integer number from 0 to 9, higher the number higher the verbosity
+  Setting attribute of root '/': 'information_level' = 9
+@file(setup.iSpatial.tcl) 55:     puts "Now load RTL"
+Now load RTL
+@file(setup.iSpatial.tcl) 56:     set rtl_list " \
+        pllclk.v \
+        accum_stat.v \
+        alu_32.v \
+        arb.v \
+        data_bus_mach.v \
+        data_sample_mux.v \
+        decode_i.v \
+        decoder.v \
+        digit_reg.v \
+        conv_subreg.v \
+        dma.v \
+        dtmf_recvr_core.v \
+        execute_i.v \
+        m16x16.v \
+        mult_32_dp.v \
+        port_bus_mach.v \
+        prog_bus_mach.v \
+        results_conv.v \
+        spi.v \
+        tdsp_core_glue.v \
+        tdsp_core_mach.v \
+        tdsp_core.v \
+        tdsp_data_mux.v \
+        tdsp_ds_cs.v \
+        test_control.v \
+        ulaw_lin_conv.v \
+        power_manager.v \
+        macro_bb_rtl/ram_128x16_test.v \
+        macro_bb_rtl/ram_256x16_test.v \
+    "
+#@ End verbose source ../SCRIPTS/setup.iSpatial.tcl
+  pllclk.v  accum_stat.v  alu_32.v  arb.v  data_bus_mach.v  data_sample_mux.v  decode_i.v  decoder.v  digit_reg.v  conv_subreg.v  dma.v  dtmf_recvr_core.v  execute_i.v  m16x16.v  mult_32_dp.v  port_bus_mach.v  prog_bus_mach.v  results_conv.v  spi.v  tdsp_core_glue.v  tdsp_core_mach.v  tdsp_core.v  tdsp_data_mux.v  tdsp_ds_cs.v  test_control.v  ulaw_lin_conv.v  power_manager.v  macro_bb_rtl/ram_128x16_test.v  macro_bb_rtl/ram_256x16_test.v  
+@genus:root: 4> which innovus
+@genus:root: 5> set_db opt_spatial_effort extreme
+  Setting attribute of root '/': 'opt_spatial_effort' = extreme
+1 extreme
+@genus:root: 6> set_db innovus_executable /home/install/INNOVUS211/bin/innovus
+Info    : Innovus executable found. [INVS-8] [launch_innovus]
+        : Using the Innovus executable specified by the 'innovus_executable' attribute (/home/install/INNOVUS211/bin/innovus)
+        : The specified Innovus executable will be used for the Innovus batch jobs.
+  Setting attribute of root '/': 'innovus_executable' = /home/install/INNOVUS211/bin/innovus
+1 /home/install/INNOVUS211/bin/innovus
+@genus:root: 7> gvim ../SCRIPTS/run_iSpatial.tcl
+WARNING (LMC-07702): Unable to validate license feature(s)(first attempt). After the third attempt the application will wait indefinitely until the licenses become available.
+
+Run 'lic_error LMC-07702' for more information.

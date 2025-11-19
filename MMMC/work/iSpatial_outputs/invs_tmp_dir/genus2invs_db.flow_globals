@@ -1,0 +1,21 @@
+#####################################################################
+#
+# Innovus input globals file
+# Created by Genus(TM) Synthesis Solution on 11/14/2025 13:40:06
+#
+#####################################################################
+set cwd /home/shadab/shadab/AdvGenusCUI_labs/MMMC/work
+setUserDataValue fp_core_cntl size
+setUserDataValue fp_aspect_ratio 0.6250
+setUserDataValue fp_core_height 500.0000
+setUserDataValue fp_core_width 800.0000
+setUserDataValue fp_core_to_left 0.0000
+setUserDataValue fp_core_to_right 0.0000
+setUserDataValue fp_core_to_top 0.0000
+setUserDataValue fp_core_to_bottom 0.0000
+setUserDataValue extract_shrink_factor 1.0
+setUserDataValue init_assign_buffer 0
+
+
+
+

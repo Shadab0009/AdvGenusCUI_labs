@@ -1,0 +1,49 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+invs_temp_dir(2)                                  System Calls Manual                                  invs_temp_dir(2)
+
+
+
+Name
+       invs_temp_dir
+
+
+Object Name
+       root attributes
+
+
+Syntax
+       invs_temp_dir <string>
+
+
+Description
+       Read-write  root  attribute. Specifies the directory in which the Innovus interface files (such as, .conf, .def,
+       .sdc, netlist, and so on) generated during syn_opt -physical must be stored.
+
+       Files with the genus2invs prefix can be used to transfer data  from  Genus  to  the  Innovus(TM)  Implementation
+       System tool. Files with the invs2genus prefix can be used to transfer data from Innovus to Genus.
+
+       The  directory  also  contains  setup files to reload the design in Innovus and Genus. The setup files allow the
+       user to reload the state of the design before and after placement.
+
+       genus2invs.genus_setup.tcl 'reloads the design in Genus before placement.
+
+       genus2invs.invs_setup.tcl'reloads the design in Innovus before placement.
+
+       invs2genus.genus_setup.tcl'reloads the design in Genus after placement.
+
+       invs2genus.invs_setup.tcl'reloads the design in Innovus after placement.
+
+       Note: When you do not set this  attribute,  the  directory  is  deleted  after  the  syn_opt  -physical  command
+       completes.
+
+Related Information
+       Affects this command:
+              syn_opt -physical
+
+       Related attribute:
+              invs_gzip_interface_files
+
+
+
+
+                                                Thu Jun 23 14:03:57 2022                               invs_temp_dir(2)

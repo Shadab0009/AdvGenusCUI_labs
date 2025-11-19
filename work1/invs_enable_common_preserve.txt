@@ -1,0 +1,33 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+invs_enable_common_preserve(2)                    System Calls Manual                    invs_enable_common_preserve(2)
+
+
+
+Name
+       invs_enable_common_preserve
+
+
+Object Name
+       root attributes
+
+
+Syntax
+       invs_enable_common_preserve {true | false}
+
+
+Description
+       Default: true
+
+       Read-write  root  attribute.  Controls  whether  to  write  out a common preserve file for Innovus. When enabled
+       (default), Genus will write out a .preserve.tcl file  with  write_design  -innovus.  This  file  will  have  the
+       applicable  non-default  dont_use  and  dont_touch settings for all objects and will be sourced with the Innovus
+       setup file.
+
+Related Information
+       Affects this command:
+              write_design -innovus
+
+
+
+
+                                                Thu Jun 23 14:03:57 2022                 invs_enable_common_preserve(2)

@@ -1,0 +1,83 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+syn_opt(1)                                      General Commands Manual                                      syn_opt(1)
+
+
+
+Name
+       syn_opt - take a mapped design as input and incrementally optimizes timing, area and power
+
+
+Syntax
+       syn_opt [-spatial] [-incremental] [design+]
+
+
+Description
+       syn_opt  takes  a  mapped design as input and incrementally optimizes timing, area and power. Without specifying
+       the spatial or physical flow options, syn_opt will do pure logical optimization, even  if  called  on  a  design
+       database   that   was  generated  by  physical-aware  mapping.  Depending  on  the  effort  level  specified  by
+       syn_opt_effort, it first optimizes worst and total negative slack, then applies certain  transforms  to  recover
+       area and power. The higher the effort, the more iterations of optimization steps are done.
+
+       The spatial, physical-aware, flow initially runs the Genus native placer, followed by physical-aware incremental
+       optimization in Genus. The outcome is a placed and optimized design,  which  can  be  used  to  measure  pre-CTS
+       performance  and  routability.  The resulting design is ready to be passed onwards to Innovus for a full pre-CTS
+       optimization step
+
+       Multiple features of incremental optimization (e.g. timing-driven duplication of registers)  can  be  controlled
+       via attributes, for a full list of these check the iopt category (get_db * -category iopt).
+
+       The  effort  of  this command is controlled via the syn_opt_effort attribute. See its documentation for specific
+       arguments. Use the write_snapshot command to capture relevant metrics after running syn_opt.
+
+       Large parts of incremental optimization are either multi-threaded or  executed  via  partition-based  synthesis,
+       distributed  across multiple machines and/or CPUs. By increasing the number of CPUs the user can enable Genus to
+       better balance the workload and improve runtime further.
+
+
+Parameters
+       -spatial
+              Instructs Genus to run the spatial flow to get an accurate  prediction  of  pre-CTS  performance  of  the
+              design. Requires a full Innovus installation to be present in your search path.
+
+       -incremental
+              This  option  can  be  used  to  do further incremental refinement after an initial syn_opt call has been
+              executed. It works with either logical or spatial flows.
+
+       design+
+              Specifies one or multiple designs that will be synthesized. If  omitted,  the  top-level  design  of  the
+              current  directory  in  the  design  hierarchy  is  used.  If  multiple  designs  exist,  all of them are
+              synthesized.
+
+
+Examples
+       * The following example runs a pure logical optimization:
+
+       syn_opt
+
+
+Related Information
+       Related references
+
+       "Performing Synthesis" chapter in the Genus User Guide
+
+
+       Related commands
+
+       syn_map
+
+       write_snapshot
+
+       report_qor
+
+       report_timing
+
+       report_gates
+
+
+       Related attributes
+
+       syn_opt_effort
+
+
+
+                                                Thu Jun 23 14:03:51 2022                                     syn_opt(1)

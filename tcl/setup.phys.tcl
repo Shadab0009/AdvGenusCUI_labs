@@ -4,9 +4,9 @@
 
 
 set LOCAL_DIR "[exec pwd]/.."
-set SYNTH_DIR ${LOCAL_DIR}/work
+set SYNTH_DIR ${LOCAL_DIR}/work1
 set TCL_PATH		${LOCAL_DIR}/tcl
-set REPORTS_PATH          ${LOCAL_DIR}/work/reports                            
+set REPORTS_PATH          ${LOCAL_DIR}/work1/reports                            
 # set LIB_PATH		"${LOCAL_DIR}/libraries/TIMING/CUSTOM ${LOCAL_DIR}/libraries/TIMING/IO ${LOCAL_DIR}/libraries/TIMING/STDCELL ${LOCAL_DIR}/libraries/LEF/CUSTOM ${LOCAL_DIR}/libraries/LEF/IO ${LOCAL_DIR}/libraries/LEF/STDCELL"
 
 set LIB_PATH		"${LOCAL_DIR}/libraries/TIMING/STDCELL ${LOCAL_DIR}/libraries/LEF/STDCELL"

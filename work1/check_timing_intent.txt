@@ -1,0 +1,84 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+check_timing_intent(1)                          General Commands Manual                          check_timing_intent(1)
+
+
+
+Name
+       check_timing_intent - print a timing lint report
+
+Syntax
+       check_timing_intent [-view <analysis_view>] [-verbose]
+
+Description
+       check_timing_intent prints a timing lint report.
+
+       check_timing_intent  checks  the  SDC quality and timing attributes placed on the current design and accordingly
+       issues warnings as needed. These warnings do not indicate design has problems, instead indicate that the SDC has
+       potential errors.
+
+       Note:  It  is strongly recommended to execute this command after read_sdc command, and fix these warnings before
+       downstream run. You need to double check each warning to confirm whether to ignore or to fix it.
+
+       By default, this command reports verbose information for each warning.
+
+       The checks included are:
+
+        * Unconnected or logic driven clocks
+
+        * Sequential data pins driven by a clock signal
+
+        * Sequential clock pins without clock waveform
+
+        * Sequential clock pins with multiple clock waveforms
+
+        * Generated clocks without clock waveform
+
+        * Generated clocks with incompatible options
+
+        * Generated clocks with multi-master clock
+
+        * Paths constrained with different clocks
+
+        * Loop-breaking cells for combinational feedback
+
+        * Nets with multiple drivers
+
+        * Timing exceptions with no effect
+
+        * Suspicious multi_cycle exceptions
+
+        * Timing exceptions with no effect
+
+        * Suspicious multi_cycle exceptions
+
+        * Timing exceptions with no effect
+
+        * Suspicious multi_cycle exceptions
+
+        * Pins/ports with conflicting case constants
+
+        * Pins/ports with conflicting case constants
+
+        * Pins/ports with conflicting case constants
+
+        * Inputs without clocked external delays
+
+        * Outputs without clocked external delays
+
+        * Inputs without external driver/transition
+
+        * Outputs without external load
+
+        * Exceptions with invalid timing start or endpoints
+
+Parameters
+       -verbose
+              Prints a verbose report.
+
+       -view <analysis_view>
+              Specifies that the report should only apply to the specified <analysis_view>.
+
+
+
+
+                                                Thu Jun 23 14:03:51 2022                         check_timing_intent(1)

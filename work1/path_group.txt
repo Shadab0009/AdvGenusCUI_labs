@@ -1,0 +1,101 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+path_group(1)                                   General Commands Manual                                   path_group(1)
+
+
+
+Name
+       path_group - assign paths that meet the path selection criteria to a cost group
+
+Syntax
+       path_group { -from {inst|hinst|external_delay|clock|port|pin|hpin}+
+        |-through {inst|hinst|port|pin|hpin}+ [-through+]+
+        |-to {inst|hinst|external_delay|clock|port|pin|hpin}+
+        |-paths string} + [-view analysis_view] [-group string] [-setup] [-hold] [-name string]
+
+Description
+       path_group  assigns paths that meet the path selection criteria to a cost group. Paths can be selected using the
+       -from, -through, -to, or -paths options. You must provide at least one of these four options. The -paths  option
+       cannot be used in conjunction with any of the other three path selection options.
+
+Parameters
+       -from {inst|hinst|external_delay|clock|port|pin|hpin}
+              Specifies  a  Tcl list of start points for the paths. The start points can be input ports of your design,
+              clock pins of flip-flops, clock objects, a combination of these, instances, or input ports.
+
+       -group string
+              Specifies the name of the cost group (defined with define_cost_group) to which the path is added.
+
+       -hold  Specifies that exception is for hold timing analysis only.
+
+              By default, exception applies for both setup and hold timing analysis.
+
+       -name string
+              Associates a name with the specified timing exception.
+
+       -paths string
+              Specifies the paths to which the exception should be applied. The string argument should be created using
+              the set_path_specification command. The -paths option cannot be used in conjunction with any of the other
+              three path selection options (-from, -through, -to).
+
+       -setup Specifies that exception is for setup timing analysis only.
+
+              By default, exception applies for both setup and hold timing analysis.
+
+       -through {inst|hinst|port|pin|hpin}
+              Specifies a Tcl list of a sequence of points that a path must traverse. Points to traverse can be  ports,
+              hierarchical  pins,  pins  on a sequential/mapped combinational cells, or sequential/mapped combinational
+              instances.
+
+              You can repeat the -through option to require that a path first must traverse one of the objects  in  the
+              first set, then pass through one of the objects in the second set, and so on.
+
+       -to {inst|hinst|external_delay|clock|port|pin|hpin}
+              Specifies  a  Tcl  list  of  end points for the paths. The end points can be output ports of your design,
+              input pins of flip-flops, clock objects, or a combination of these, instances, or output ports.
+
+       -view analysis_view
+              Specifies an <analysis_view>, the paths should be restricted to.
+
+
+Examples
+       * The following example assigns the paths from all inputs to all outputs to the  group  called  I2O,  which  was
+       previously defined by a define_cost_group command:
+
+       genus:/> path_group -from port:design_name/*in* -to port:design_name/*out* -group I2O
+
+       * The following examples are equivalent and apply to paths starting from (clock) pin clk1:
+
+       genus:/> path_group -from clk1
+
+       genus:/> path_group -paths [set_path_specification -from clk1]
+
+Related Information
+       Related commands
+
+       path_adjust
+
+       report_qor
+
+       report_timing
+
+       set_path_specification
+
+       syn_generic
+
+       syn_map
+
+       syn_opt
+
+       write_design
+
+       write_sdc
+
+
+       Related attributes
+
+       Exception Attributes
+
+
+
+
+                                                Thu Jun 23 14:03:51 2022                                  path_group(1)

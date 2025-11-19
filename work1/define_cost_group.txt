@@ -1,0 +1,47 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+define_cost_group(1)                            General Commands Manual                            define_cost_group(1)
+
+
+
+Name
+       define_cost_group - define a cost group
+
+Syntax
+       define_cost_group -name string [-weight integer] [-design design]
+
+Description
+       define_cost_group defines a cost group. The command returns the directory path to the object that it creates.
+
+Parameters
+       -design design
+              Specifies the name of the design for which you want to define the cost group.
+
+       -name string
+              Specifies the name of the cost group.
+
+              Default: grp_<x>
+
+       -weight integer
+              Specifies the weight of the cost group.
+
+              The  weight  factor  is  only  taken  into  account  during incremental optimization. When two paths have
+              identical cost factors, the tool will pick the one with the highest weight.
+
+              Default: 1
+
+
+Related Information
+       Related commands
+
+       path_group
+
+       report_timing
+
+       Related attributes
+
+       weight
+
+
+
+
+                                                Thu Jun 23 14:03:51 2022                           define_cost_group(1)

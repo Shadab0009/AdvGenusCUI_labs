@@ -1,0 +1,48 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+def_move(1)                                     General Commands Manual                                     def_move(1)
+
+
+
+Name
+       def_move
+
+Syntax
+       def_move [-initialize] [-highlight] [-min_distance <float>]
+
+Description
+       Highlights cell movement in the physical tab of the GUI.
+
+       Use this command after you run the syn_opt -physical command.
+
+Parameters
+       -highlight
+              Highlights the cell movement with respect to their last stored location.
+
+       -initialize
+              Stores the location of the instances at the time the command is given with this option.
+
+       -min_distance <float>
+              Limits  the  highlighting  to  cells  that  have been moved more than the specified distance. Specify the
+              distance in microns.
+
+              If this option is omitted, highlighting is limited to those cells whose   x and y locations both  changed
+              by a value greater than or equal to the row height.
+
+
+Examples
+       Following illustrates the usage:
+
+       def_move -initialize
+
+       syn_opt -physical -incr
+
+       def_move -highlight
+
+Related Information
+       Related command:
+              syn_opt
+
+
+
+
+                                                Thu Jun 23 14:03:51 2022                                    def_move(1)

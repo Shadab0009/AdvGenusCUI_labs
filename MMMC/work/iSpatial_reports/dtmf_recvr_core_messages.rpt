@@ -1,0 +1,36 @@
+  =================
+   Message Summary
+  =================
+----------------------------------------------------------------------------------------------------------------------------
+|    Id     |  Sev   |Count |                                        Message Text                                          |
+----------------------------------------------------------------------------------------------------------------------------
+| CFM-1     |Info    |    1 |Wrote dofile.                                                                                 |
+| CPI-506   |Warning |    1 |Command 'commit_power_intent' cannot proceed as there is no power intent loaded.              |
+| INVS-8    |Info    |    1 |Innovus executable found.                                                                     |
+|           |        |      |The specified Innovus executable will be used for the Innovus batch jobs.                     |
+| INVS-14   |Error   |    1 |Innovus batch job did not finish properly.                                                    |
+|           |        |      |An error occurred with the Innovus batch job. Check log for details on the errors. The        |
+|           |        |      | innovus log file that is generated is genus2invs__<pid><design>/innovus.log. If you have     |
+|           |        |      | specified invs_temp_dir attribute, your innovus logfile is <invs_temp_dir>/innovus.log. Run  |
+|           |        |      | the command again after correcting the errors.                                               |
+| PHYS-61   |Warning |    1 |Recommended data is not found.                                                                |
+|           |        |      |The recommended data is not given and the tool uses the default value. Although the data is   |
+|           |        |      | not mandatory, it is highly recommended to provide it in order to achieve the best result.   |
+|           |        |      | Rerun the command after supplying the data.                                                  |
+| PHYS-90   |Info    |    3 |Generating design database.                                                                   |
+|           |        |      |The database contains all the files required to restore the design in the specified           |
+|           |        |      | application.                                                                                 |
+| PHYS-502  |Warning |    1 |Inconsistency detected in the units specified among the timing libraries being used.          |
+|           |        |      |Timing or Capacitance units are inconsistent among the timing libraries being used. Innovus   |
+|           |        |      | will use default system time/capacitance unit of 1ns/1pF respectively. Use the               |
+|           |        |      | 'set_library_unit' command in postload script to set a specific time/capacitance unit.       |
+| PHYS-1025 |Warning |    1 |Path-groups have been reset before iSpatial.                                                  |
+|           |        |      |Recreation of path-groups is left to the user after iSpatial for reporting.                   |
+| SYNTH-5   |Info    |    1 |Done mapping.                                                                                 |
+| TIM-501   |Info    |    5 |Resetting the break_timing_paths attribute of a pin removes exceptions set on the pin.        |
+|           |        |      | break_timing_paths attribute has default value of false and can be reset to other values     |
+|           |        |      | either false or clock_gating depends on the enable signal.                                   |
+|           |        |      |Do the analysis and apply the case analysis on the pin whether you want to break the timing   |
+|           |        |      | paths or not                                                                                 |
+| TUI-58    |Info    |    4 |Removed object.                                                                               |
+----------------------------------------------------------------------------------------------------------------------------

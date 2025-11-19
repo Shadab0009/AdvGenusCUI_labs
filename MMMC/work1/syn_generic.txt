@@ -1,0 +1,108 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+syn_generic(1)                                  General Commands Manual                                  syn_generic(1)
+
+
+
+Name
+       syn_generic - synthesize an elaborated and fully constrained design into a netlist of generic gates
+
+
+Syntax
+       syn_generic [-physical] [design+] [-create_floorplan]
+
+Description
+       syn_generic  takes  an  elaborated  and  fully  constrained design as input and synthesizes it into a netlist of
+       generic gates by doing high-level RTL and datapath optimization.
+
+       Main steps include:
+
+       * optimization of datapath components (adders, multipliers, shifters, etc.) to implement arithmetic modules that
+         meet  the  required  performance  goal  while  minimizing  area and power. You can control the global tradeoff
+         between timing and area by  using  the  dp_analytical_opt  attribute.  More  control  over  specific  datapath
+         transformations is available, please review the relevant attributes in the dp category (get_db * -category dp)
+
+       * implementation of mux structures and choosing their best architecture (binary or one-hot)
+
+       * using  enable conditions in the fanin of registers to implement clockgating logic and thus reducing power. The
+         main attribute to enable this feature is lp_insert_clock_gating (default off), see also related attributes  in
+         the lp_cg category for more control
+
+       * apply  retiming to improve overall maximum performance of the design. This technique is applied to all modules
+         tagged with the retime attribute. Further control is possible via attributes of the retime category
+
+       It is recommended to use the check_design command in advance to  find  major  design  problems  like  unresolved
+       modules and multi-driven or undriven nets or pins. Also the command check_timing_intent helps to identify issues
+       related to the timing constraints read into the tool.
+
+       If the -physical option is specified, Genus  will  also  place  the  generic  netlist  and  compute  an  initial
+       congestion  map based on actual global routing that enables the user to rate the quality of the given floorplan.
+       Top paths are physically optimized, so timing bottlenecks of the design can be identified quickly. The resulting
+       database  can  be  used  to analyze congestion and critical path placement even before mapping to the technology
+       library. Use the check_floorplan command in advance to ensure the given floorplan data is of high quality.
+
+       The effort of this command is controlled  via  the  syn_generic_effort  attribute.  See  its  documentation  for
+       specific arguments. Use the write_snapshot command to capture relevant metrics after running syn_generic.
+
+       Large  parts  of  generic  optimization  are  either  multi-threaded  or executed via partition-based synthesis,
+       distributed across multiple machines and/or CPUs. By increasing the number of CPUs the user can enable Genus  to
+       better balance the workload and improve runtime further.
+
+
+Parameters
+       -create_floorplan
+              Specifies to enable flow without DEF file, creates a square floorplan with density of 0.7.
+
+
+       -physical
+              Instructs  Genus to do physical-aware generic optimization, including global placement and routing of the
+              design. If not specified, Genus will do logical optimization only.
+
+       design+
+              Specifies one or multiple designs that will be synthesized. If  omitted,  the  top-level  design  of  the
+              current  directory  in  the  design  hierarchy  is  used.  If  multiple  designs  exist,  all of them are
+              synthesized.
+
+
+Examples
+       The following example runs physical-aware generic optimization on the top-level design in memory:
+
+       * syn_generic -physical
+
+
+Related Information
+       Related references
+
+       "Performing Synthesis" chapter in the Genus User Guide
+
+       Genus Datapath Synthesis Guide
+
+       "Clock Gating" chapter in the Genus Low Power User Guide
+
+       "Retiming the Design" chapter in the Genus User Guide
+
+
+       Related commands
+
+       syn_map
+
+       write_snapshot
+
+       report_dp
+
+       report_clock_gating
+
+
+       Related attributes
+
+       syn_generic_effort
+
+       dp_analytical_opt
+
+       lp_insert_clock_gating
+
+       retime
+
+
+
+
+                                                Thu Jun 23 14:03:51 2022                                 syn_generic(1)

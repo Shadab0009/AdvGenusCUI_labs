@@ -1,0 +1,115 @@
+GENUS 21.14-s082_1   Cadence Design Systems, Inc.
+syn_map(1)                                      General Commands Manual                                      syn_map(1)
+
+
+
+Name
+       syn_map  -  map a design from generic gates to a technology library while optimizing for best performance, power
+       and area
+
+
+Syntax
+       syn_map [-physical] [design+]
+
+
+Description
+       syn_map maps a design from generic gates to a technology library while optimizing for  best  performance,  power
+       and  area. Genus evaluates multiple implementations for a given logic cone and chooses the one that meets timing
+       constraints while minimizing area and power. After an initial mapping  phase,  further  refinement  is  done  by
+       incrementally optimizing the netlist to recover area and power while maintaining timing.
+
+       Main steps include:
+
+       * Structuring  and  mapping  of  generic  logic to meet specified goals. Certain features of optimization can be
+         controlled via attributes. For a full  list  of  these  attributes,  refer  to  the  root  attributes  in  the
+         'Elaboration and Synthesis' section of the 'Genus Attribute Reference'.
+
+       * Selective  ungrouping  of  modules to improve optimization for best timing or area. This can be controlled via
+         the auto_ungroup attribute.
+
+       * Optimizing for leakage  and  dynamic  power.  The  effort  spent  on  reducing  power  is  specified  via  the
+         design_power_effort attribute. By default, Genus does not optimize for power.
+
+       * Mapping of single-bit to multi-bit library cells. By default this feature is turned off, but it can be enabled
+         via the use_multibit_cells attribute.
+
+       The library cell set available to the mapper can be restricted by applying the  dont_use  attribute  to  library
+       cell objects. It is recommended to only apply this attribute in case certain library elements are not allowed to
+       be used under any circumstances and not as an overall guidance to the mapping engine.
+
+       If the -physical option is specified, Genus will perform physical-aware mapping and restructuring  of  logic  to
+       account  for  physical  effects  like  long wires in the design. Placement locations of registers are maintained
+       throughout mapping to allow for physical-aware multi-bit merging of flip flops and physical-aware scan insertion
+       post syn_map. It is a prerequisite to run physical-aware mapping if syn_generic was run in physical mode too.
+
+       The effort to use during optimization is controlled by the syn_map_effort root attribute. Use the write_snapshot
+       command to capture relevant metrics after running syn_map.
+
+       Large parts of mapping are either multi-threaded or executed via partition-based synthesis,  distributed  across
+       multiple  machines  and/or  CPUs.  By  increasing the number of CPUs, you can enable Genus to better balance the
+       workload and improve runtime further.
+
+
+Parameters
+       design+
+              Specifies one or multiple designs that will be synthesized. If  omitted,  the  top-level  design  of  the
+              current  directory  in the design hierarchy is used. If multiple top-level designs exist, all of them are
+              synthesized.
+
+
+       -physical
+              Instructs Genus to perform physical-aware mapping. If not specified, Genus will do  logical  optimization
+              only.
+
+              This option can be used if and only if syn_generic -physical was done previously
+
+
+Examples
+       * The following example runs physical-aware mapping on the top-level design in memory:
+
+              syn_map -physical
+
+
+Related Information
+       Related references
+
+       "Performing Synthesis" chapter in the Genus User Guide
+
+
+       Related commands
+
+       syn_generic
+
+       syn_opt
+
+       write_snapshot
+
+       report_qor
+
+       report_timing
+
+       report_area
+
+       report_design_rules
+
+       report_gates
+
+       report_power
+
+       report_summary
+
+
+       Related attributes
+
+       syn_map_effort
+
+       auto_ungroup
+
+       design_power_effort
+
+       use_multibit_cells
+
+
+
+
+                                                Thu Jun 23 14:03:51 2022                                     syn_map(1)
