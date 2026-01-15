@@ -8,3 +8,7 @@ source ../SCRIPTS/run.tcl
 # entering suspend mode
 resume
 # resuming normal operation
+check_design -unresolved
+check_design -all
+check_timing_intent
+check_timing_intent -verbose

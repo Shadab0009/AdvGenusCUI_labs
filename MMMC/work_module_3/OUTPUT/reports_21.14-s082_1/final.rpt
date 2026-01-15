@@ -3,79 +3,79 @@
 Working Directory = /home/shadab/shadab/AdvGenusCUI_labs/MMMC/work_module_3
 QoS Summary for dtmf_recvr_core
 ================================================================================
-Metric                          syn_generic     syn_map        
+Metric                          syn_generic     syn_map         syn_opt        
 ================================================================================
 
 View : view_wcl_slow
-Slack (ps):                     2,046               4
-  R2R (ps):                     2,046               4
-  I2R (ps):                     7,595           7,429
-  R2O (ps):                     7,364           7,413
-  I2O (ps):                  no_value        no_value
-  CG  (ps):                     6,458           5,332
-TNS (ps):                           0               0
-  R2R (ps):                         0               0
-  I2R (ps):                         0               0
-  R2O (ps):                         0               0
-  I2O (ps):                  no_value        no_value
-  CG  (ps):                         0               0
-Failing Paths:                      0               0
+Slack (ps):                     2,046               4               0
+  R2R (ps):                     2,046               4               0
+  I2R (ps):                     7,595           7,429           7,429
+  R2O (ps):                     7,364           7,413           7,413
+  I2O (ps):                  no_value        no_value        no_value
+  CG  (ps):                     6,458           5,332           5,328
+TNS (ps):                           0               0               0
+  R2R (ps):                         0               0               0
+  I2R (ps):                         0               0               0
+  R2O (ps):                         0               0               0
+  I2O (ps):                  no_value        no_value        no_value
+  CG  (ps):                         0               0               0
+Failing Paths:                      0               0               0
 
 View : view_wcl_fast
-Slack (ps):                      -584            -604
-  R2R (ps):                      -584            -604
-  I2R (ps):                       533             488
-  R2O (ps):                       462             467
-  I2O (ps):                  no_value        no_value
-  CG  (ps):                       514             459
-TNS (ps):                      -8,968          -9,462
-  R2R (ps):                    -8,968          -9,462
-  I2R (ps):                         0               0
-  R2O (ps):                         0               0
-  I2O (ps):                  no_value        no_value
-  CG  (ps):                         0               0
-Failing Paths:                     39              39
+Slack (ps):                      -584            -604            -556
+  R2R (ps):                      -584            -604            -556
+  I2R (ps):                       533             488             488
+  R2O (ps):                       462             467             467
+  I2O (ps):                  no_value        no_value        no_value
+  CG  (ps):                       514             459             471
+TNS (ps):                      -8,968          -9,462          -9,231
+  R2R (ps):                    -8,968          -9,462          -9,231
+  I2R (ps):                         0               0               0
+  R2O (ps):                         0               0               0
+  I2O (ps):                  no_value        no_value        no_value
+  CG  (ps):                         0               0               0
+Failing Paths:                     39              39              38
 
 View : view_wcl_typical
-Slack (ps):                       238             213
-  R2R (ps):                       238             213
-  I2R (ps):                     1,603           1,530
-  R2O (ps):                     1,492           1,512
-  I2O (ps):                  no_value        no_value
-  CG  (ps):                     1,426           1,193
-TNS (ps):                           0               0
-  R2R (ps):                         0               0
-  I2R (ps):                         0               0
-  R2O (ps):                         0               0
-  I2O (ps):                  no_value        no_value
-  CG  (ps):                         0               0
-Failing Paths:                      0               0
+Slack (ps):                       238             213             280
+  R2R (ps):                       238             213             280
+  I2R (ps):                     1,603           1,530           1,530
+  R2O (ps):                     1,492           1,512           1,512
+  I2O (ps):                  no_value        no_value        no_value
+  CG  (ps):                     1,426           1,193           1,202
+TNS (ps):                           0               0               0
+  R2R (ps):                         0               0               0
+  I2R (ps):                         0               0               0
+  R2O (ps):                         0               0               0
+  I2O (ps):                  no_value        no_value        no_value
+  CG  (ps):                         0               0               0
+Failing Paths:                      0               0               0
 
-Cell Area:                    230,456         241,754
-Total Cell Area:              230,456         241,754
-Leaf Instances:                 8,859           4,429
-Total Instances:                8,859           4,429
-Utilization (%):                 0.00            0.00
-Tot. Net Length (um):        no_value        no_value
-Avg. Net Length (um):        no_value        no_value
-Route Overflow H (%):        no_value        no_value
-Route Overflow V (%):        no_value        no_value
-MBCI(%) (bits/gate) :            0.00            0.00
+Cell Area:                    230,456         241,754         241,615
+Total Cell Area:              230,456         241,754         241,615
+Leaf Instances:                 8,859           4,429           4,384
+Total Instances:                8,859           4,429           4,384
+Utilization (%):                 0.00            0.00            0.00
+Tot. Net Length (um):        no_value        no_value        no_value
+Avg. Net Length (um):        no_value        no_value        no_value
+Route Overflow H (%):        no_value        no_value        no_value
+Route Overflow V (%):        no_value        no_value        no_value
+MBCI(%) (bits/gate) :            0.00            0.00            0.00
 Norm Cong Hotspot Area:
-  Max Cong:                  no_value        no_value
-  Tot Cong:                  no_value        no_value
+  Max Cong:                  no_value        no_value        no_value
+  Tot Cong:                  no_value        no_value        no_value
 ================================================================================
-CPU  Runtime (h:m:s):        00:31:37        00:32:02
-Real Runtime (h:m:s):        00:31:49        00:31:16
-CPU  Elapsed (h:m:s):        00:31:42        00:33:44
-Real Elapsed (h:m:s):        00:31:52        00:33:07
-Memory (MB):                  1753.96         1755.64
+CPU  Runtime (h:m:s):        00:31:37        00:32:02        00:30:22
+Real Runtime (h:m:s):        00:31:49        00:31:16        00:30:19
+CPU  Elapsed (h:m:s):        00:31:42        00:33:44        00:34:05
+Real Elapsed (h:m:s):        00:31:52        00:33:07        00:33:27
+Memory (MB):                  1753.96         1755.64         1755.46
 ================================================================================
 ================================================================================
 Flow Settings:
 ================================================================================
-Total Runtime (h:m:s): 00:33:06
-Total Memory (MB):     1763.64
+Total Runtime (h:m:s): 00:33:28
+Total Memory (MB):     1775.46
 Executable Version:    21.14-s082_1
 ================================================================================
 Total Cell Area =  Cell Area + Physical Cell Area
